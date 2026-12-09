@@ -17,9 +17,8 @@ export const languages = {
       
       // Hero
       'hero.badge': 'Buenos Aires / Global',
-      'hero.title': 'Sistemas a medida y web para estudios y empresas',
-      'hero.subtitle': 'Hacemos sitios web veloces, sistemas de gestión y automatizaciones que reemplazan tareas manuales: carga de datos, seguimiento de expedientes, reclamos.',
-      'hero.subtitle2': 'Ya lo hicimos para estudios de accidentes, ART y sindicatos.',
+      'hero.title': 'Sistemas a medida y web para estudios y empresas.',
+      'hero.subtitle': 'Reemplazamos planillas y tareas manuales con software rápido y automatizado. Ya lo hicimos para estudios de accidentes, ART y sindicatos.',
       'hero.cta1': 'Ver casos reales',
       'hero.cta2': 'Contanos qué necesitás',
       'hero.scroll': 'Scroll',
@@ -43,9 +42,8 @@ export const languages = {
   
       // Hero
       'hero.badge': 'Buenos Aires / Worldwide',
-      'hero.title': 'Custom systems and websites for firms and companies',
-      'hero.subtitle': 'We build fast websites, management systems and automations that replace manual work: data entry, case tracking, claims.',
-      'hero.subtitle2': "We've done it for accident-law firms, workers' comp and unions.",
+      'hero.title': 'Custom systems and websites for firms and companies.',
+      'hero.subtitle': "We replace spreadsheets and manual tasks with fast, automated software. We've done it for accident-law firms, workers' comp and unions.",
       'hero.cta1': 'See real cases',
       'hero.cta2': 'Tell us what you need',
       'hero.scroll': 'Scroll',
