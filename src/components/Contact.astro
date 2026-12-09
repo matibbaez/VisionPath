@@ -150,7 +150,7 @@ const content = texts[lang];
             const formData = new FormData(form);
 
             btn.disabled = true;
-            btn.innerHTML = sending;
+            btn.textContent = sending;
             btn.style.opacity = '0.7';
 
             try {
@@ -170,7 +170,7 @@ const content = texts[lang];
                 status.classList.remove('hidden', 'text-emerald-400');
                 status.classList.add('text-red-500');
             } finally {
-                btn.innerHTML = btnLabel;
+                btn.textContent = btnLabel;
                 btn.disabled = false;
                 btn.style.opacity = '1';
             }
