@@ -34,9 +34,7 @@ const navItems = [
   <nav id="navbar" class="relative flex items-center justify-between px-6 py-3 w-[90%] max-w-4xl bg-black/60 border border-white/10 shadow-2xl backdrop-blur-md md:backdrop-blur-xl rounded-full transition-all duration-700 ease-[cubic-bezier(0.25,0.1,0.25,1)]">
     
     <div class="z-10 flex items-center gap-4">
-        <a href={isHome ? "#top" : `/${lang}/`} class="hover:scale-105 transition-transform">
-            <Logo />
-        </a>
+        <Logo href={isHome ? "#home" : `/${lang}/`} class="hover:scale-105 transition-transform" />
         <div class="hidden md:block"><LanguagePicker /></div>
     </div>
 
@@ -86,7 +84,7 @@ const navItems = [
       const menuToggle = document.getElementById('menu-toggle');
       const mobileMenu = document.getElementById('mobile-menu');
       const mobileLinks = document.querySelectorAll('.mobile-link');
-      const navUl = document.querySelector('ul');
+      const navUl = navbar?.querySelector('ul');
 
       // Scroll Logic (Header expandido/contraído)
       const handleScroll = () => {
@@ -119,8 +117,10 @@ const navItems = [
 
       // Mobile Menu Logic
       function toggleMobileMenu() {
-        menuToggle?.classList.toggle('expanded');
-        const isExpanded = menuToggle?.classList.contains('expanded');
+        // Buscar el botón vigente: el original se reemplaza por un clon para limpiar listeners viejos
+        const toggleBtn = document.getElementById('menu-toggle');
+        toggleBtn?.classList.toggle('expanded');
+        const isExpanded = toggleBtn?.classList.contains('expanded');
         if (isExpanded) {
             mobileMenu?.classList.remove('scale-95', 'opacity-0', 'pointer-events-none');
             mobileMenu?.classList.add('scale-100', 'opacity-100', 'pointer-events-auto');
@@ -138,5 +138,10 @@ const navItems = [
           link.addEventListener('click', toggleMobileMenu);
       });
   }
-  document.addEventListener('astro:page-load', initNavbar);
+  // Este script inline se vuelve a ejecutar en cada navegación (ClientRouter):
+  // registramos el listener global una sola vez para no duplicar initNavbar.
+  if (!window.__vpNavbarBound) {
+    window.__vpNavbarBound = true;
+    document.addEventListener('astro:page-load', initNavbar);
+  }
 </script>

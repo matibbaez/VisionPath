@@ -71,8 +71,7 @@ const subtitle = lang === 'en' ? "" : "de tu marca.";
 ---
 
 <section id="servicios" class="py-32 relative overflow-hidden bg-black">
-  <div class="absolute inset-0 z-0 opacity-[0.05] pointer-events-none mix-blend-overlay" 
-       style="background-image: url('https://grainy-gradients.vercel.app/noise.svg');">
+  <div class="bg-noise absolute inset-0 z-0 opacity-[0.05] pointer-events-none mix-blend-overlay">
   </div>
 
   <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-[--color-primary] opacity-10 blur-[120px] rounded-full pointer-events-none z-0 translate-x-1/2 -translate-y-1/2"></div>
@@ -116,18 +115,20 @@ const subtitle = lang === 'en' ? "" : "de tu marca.";
 </section>
 
 <script>
-  const container = document.getElementById('cards-container');
-  if (container) {
-    container.onmousemove = (e) => {
-      for (const card of document.getElementsByClassName('spotlight-card')) {
+  // Spotlight de las cards. Se reengancha en cada navegación (ClientRouter);
+  // al asignar onmousemove no se acumulan listeners.
+  const initSpotlight = () => {
+    const container = document.getElementById('cards-container');
+    if (!container) return;
+    container.onmousemove = (e: MouseEvent) => {
+      container.querySelectorAll<HTMLElement>('.spotlight-card').forEach((card) => {
         const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        (card as HTMLElement).style.setProperty('--mouse-x', `${x}px`);
-        (card as HTMLElement).style.setProperty('--mouse-y', `${y}px`);
-      }
+        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+      });
     };
-  }
+  };
+  document.addEventListener('astro:page-load', initSpotlight);
 </script>
 
 <style>

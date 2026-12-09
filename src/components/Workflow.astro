@@ -58,7 +58,13 @@ const headerHighlight = lang === 'en' ? "live system." : "sistema en vivo.";
 </section>
 
 <script>
+    let workflowObservers: IntersectionObserver[] = [];
+
     function initWorkflow() {
+        // Cortar observers de la visita anterior (ClientRouter) antes de crear nuevos
+        workflowObservers.forEach((o) => o.disconnect());
+        workflowObservers = [];
+
         const observerOptions = { root: null, rootMargin: '0px', threshold: 0.25 };
         
         const observer = new IntersectionObserver((entries) => {
@@ -120,12 +126,11 @@ const headerHighlight = lang === 'en' ? "live system." : "sistema en vivo.";
 
         const workflowSection = document.getElementById('workflow');
         if(workflowSection) lineObserver.observe(workflowSection);
+
+        workflowObservers.push(observer, titleObserver, lineObserver);
     }
 
-    // Ejecutar al inicio
-    initWorkflow();
-
-    // Ejecutar en cada navegación (View Transitions)
+    // astro:page-load se dispara en la carga inicial y en cada navegación (ClientRouter)
     document.addEventListener('astro:page-load', initWorkflow);
 </script>
 

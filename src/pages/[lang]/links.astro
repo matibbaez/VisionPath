@@ -44,10 +44,10 @@ const links = [
 ];
 ---
 
-<Layout title={`Links | VisionPath`}>
+<Layout title={t.title} description={t.subtitle}>
   <main class="min-h-screen bg-[#050505] relative flex flex-col items-center justify-center px-6 py-12 overflow-x-hidden selection:bg-[#FF5500] selection:text-white">
     
-    <div class="absolute inset-0 z-0 opacity-[0.05] pointer-events-none mix-blend-overlay" style="background-image: url('https://grainy-gradients.vercel.app/noise.svg');"></div>
+    <div class="bg-noise absolute inset-0 z-0 opacity-[0.05] pointer-events-none mix-blend-overlay"></div>
     <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#FF5500] opacity-10 blur-[100px] rounded-full pointer-events-none"></div>
 
     <div class="relative z-10 w-full max-w-[400px] flex flex-col items-center text-center">
@@ -79,6 +79,7 @@ const links = [
           <a 
             href={link.url}
             target={link.url.startsWith('http') ? "_blank" : "_self"}
+            rel={link.url.startsWith('http') ? "noopener noreferrer" : undefined}
             class:list={[
               "link-card group relative w-full rounded-2xl transition-all duration-300 active:scale-[0.96] overflow-hidden",
               { "highlight-card": link.highlight }

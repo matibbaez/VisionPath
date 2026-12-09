@@ -30,40 +30,49 @@
 <script>
     import { inject } from '@vercel/analytics';
 
-    const banner = document.getElementById('cookie-banner');
-    const acceptBtn = document.getElementById('accept-cookies');
-    const rejectBtn = document.getElementById('reject-cookies');
+    const CONSENT_KEY = 'visionpath_consent';
 
-    // Función para iniciar Analytics (Solo si acepta)
+
+    let analyticsStarted = false;
+
+    function readConsent(): string | null {
+        try { return localStorage.getItem(CONSENT_KEY); } catch { return null; }
+    }
+    function saveConsent(value: 'accepted' | 'rejected') {
+        try { localStorage.setItem(CONSENT_KEY, value); } catch { /* storage bloqueado */ }
+    }
+
+    // Analytics solo si el usuario aceptó; una única inyección por sesión
     function startAnalytics() {
-        console.log('VisionPath: Analytics Started 🚀');
-        inject(); // Esto inicia Vercel Analytics
+        if (analyticsStarted) return;
+        analyticsStarted = true;
+        inject();
     }
 
-    // Lógica del Banner
-    if (!localStorage.getItem('visionpath_consent')) {
-        // Si no hay decisión guardada, mostramos el banner tras 2 segundos
-        setTimeout(() => {
-            banner?.classList.remove('translate-y-[200%]');
-        }, 2500);
-    } else {
-        // Si ya aceptó antes, iniciamos analytics directo
-        if (localStorage.getItem('visionpath_consent') === 'accepted') {
+    // El banner vive en el <body>, así que ClientRouter lo recrea en cada navegación
+    function initCookieBanner() {
+        const banner = document.getElementById('cookie-banner');
+        if (!banner || banner.dataset.bound === '1') return;
+        banner.dataset.bound = '1';
+
+        const consent = readConsent();
+        if (consent === 'accepted') {
             startAnalytics();
+        } else if (!consent) {
+            // Sin decisión guardada: mostrar el banner tras unos segundos
+            setTimeout(() => banner.classList.remove('translate-y-[200%]'), 2500);
         }
+
+        document.getElementById('accept-cookies')?.addEventListener('click', () => {
+            saveConsent('accepted');
+            banner.classList.add('translate-y-[200%]');
+            startAnalytics();
+        });
+        document.getElementById('reject-cookies')?.addEventListener('click', () => {
+            saveConsent('rejected');
+            banner.classList.add('translate-y-[200%]');
+        });
     }
 
-    // Botón Aceptar
-    acceptBtn?.addEventListener('click', () => {
-        localStorage.setItem('visionpath_consent', 'accepted');
-        banner?.classList.add('translate-y-[200%]'); // Ocultar banner
-        startAnalytics(); // Iniciar tracking
-    });
-
-    // Botón Rechazar/Cerrar
-    rejectBtn?.addEventListener('click', () => {
-        localStorage.setItem('visionpath_consent', 'rejected');
-        banner?.classList.add('translate-y-[200%]');
-        // No iniciamos inject()
-    });
+    document.addEventListener('astro:page-load', initCookieBanner);
 </script>

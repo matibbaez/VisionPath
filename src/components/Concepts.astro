@@ -90,7 +90,7 @@ const ctaButton = lang === 'en' ? "Consult more options" : "Consultar más opcio
                     {ctaDesc}
                 </p>
                 
-                <a href="https://wa.me/5491153464411" target="_blank" id="magnetic-btn-concepts" class="group/mag relative inline-flex items-center justify-center px-10 py-4 text-base md:text-lg font-bold text-black bg-white rounded-full overflow-hidden transition-transform hover:scale-105 active:scale-95 shadow-[0_0_40px_-10px_rgba(255,255,255,0.3)] hover:shadow-[0_0_60px_-10px_rgba(255,85,0,0.5)] w-full sm:w-auto">
+                <a href="https://wa.me/5491153464411" target="_blank" rel="noopener noreferrer" id="magnetic-btn-concepts" class="group/mag relative inline-flex items-center justify-center px-10 py-4 text-base md:text-lg font-bold text-black bg-white rounded-full overflow-hidden transition-transform hover:scale-105 active:scale-95 shadow-[0_0_40px_-10px_rgba(255,255,255,0.3)] hover:shadow-[0_0_60px_-10px_rgba(255,85,0,0.5)] w-full sm:w-auto">
                     <div class="absolute inset-0 bg-linear-to-r from-[--color-primary] to-orange-500 opacity-0 group-hover/mag:opacity-100 transition-opacity duration-300 ease-out"></div>
                     
                     <span class="relative z-10 flex items-center gap-3 text-black transition-colors">
@@ -106,17 +106,8 @@ const ctaButton = lang === 'en' ? "Consult more options" : "Consultar más opcio
 </section>
 
 <script>
-    const btnConcepts = document.getElementById('magnetic-btn-concepts');
-    if(btnConcepts) {
-        btnConcepts.addEventListener('mousemove', (e) => {
-            const rect = btnConcepts.getBoundingClientRect();
-            const x = e.clientX - rect.left - rect.width / 2;
-            const y = e.clientY - rect.top - rect.height / 2;
-            btnConcepts.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px) scale(1.05)`;
-        });
-        
-        btnConcepts.addEventListener('mouseleave', () => {
-            btnConcepts.style.transform = 'translate(0px, 0px) scale(1)';
-        });
-    }
+    import { bindMagnetic } from '../utils/magnetic';
+
+    const init = () => bindMagnetic(document.getElementById('magnetic-btn-concepts'));
+    document.addEventListener('astro:page-load', init);
 </script>

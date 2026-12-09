@@ -6,7 +6,7 @@ const t = useTranslations(lang);
 ---
 <section id="home" class="relative min-h-[100dvh] w-full flex flex-col items-center justify-center overflow-hidden bg-black selection:bg-[--color-primary] selection:text-white">
     
-    <div class="absolute inset-0 z-20 opacity-[0.04] pointer-events-none mix-blend-overlay" style="background-image: url('https://grainy-gradients.vercel.app/noise.svg');"></div>
+    <div class="bg-noise absolute inset-0 z-20 opacity-[0.04] pointer-events-none mix-blend-overlay"></div>
     <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] sm:w-[500px] md:w-[800px] h-[300px] sm:h-[500px] md:h-[800px] bg-[--color-primary] opacity-15 blur-[80px] md:blur-[120px] rounded-full pointer-events-none z-0 animate-pulse-slow"></div>
 
     <div class="relative z-30 w-full px-4 sm:px-6 flex flex-col items-center justify-center h-full py-20">
@@ -43,7 +43,7 @@ const t = useTranslations(lang);
                 <div class="absolute inset-0 bg-gradient-to-r from-gray-100 to-gray-300 opacity-0 group-hover:opacity-100 transition-opacity"></div>
             </a>
             
-            <a href="https://wa.me/5491153464411" target="_blank" class="px-8 py-4 rounded-full border border-white/20 text-white font-medium text-sm md:text-base hover:bg-white/5 hover:border-white/50 transition-all backdrop-blur-sm flex items-center justify-center gap-2 group w-full sm:w-auto text-center">
+            <a href="https://wa.me/5491153464411" target="_blank" rel="noopener noreferrer" class="px-8 py-4 rounded-full border border-white/20 text-white font-medium text-sm md:text-base hover:bg-white/5 hover:border-white/50 transition-all backdrop-blur-sm flex items-center justify-center gap-2 group w-full sm:w-auto text-center">
                 <span>{t('hero.cta2')}</span>
                 <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
             </a>
