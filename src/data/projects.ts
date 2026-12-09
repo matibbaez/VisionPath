@@ -12,8 +12,8 @@ export const projectsData = [
         en: "Trust Alliance was born with the mission to revolutionize legal service delivery. Through next-generation software architecture, we integrate artificial intelligence and automated workflows to offer clients an unprecedented experience. The system guarantees absolute traceability at every stage of the process, eliminating traditional bureaucracy and setting a new standard for agility and transparency in the LegalTech market."
     },
     tags: ["Data Analytics", "Marketing", "SaaS"],
-    image: "/trust-final.png",
-    bannerImage: "/trust-final.png",
+    image: "/trust-final.webp",
+    bannerImage: "/trust-final.webp",
     color: "from-blue-600/20 to-indigo-900/20" 
   },
   {
@@ -29,8 +29,8 @@ export const projectsData = [
         en: "ReclamaYa is an intelligent platform developed to scale legal operations. Its core architecture includes complex referral and role management: brokers manage their producers, who in turn upload and monitor their cases. In parallel, an administration system dynamically assigns tasks to handlers. This entire digital ecosystem eliminates administrative bottlenecks and dramatically accelerates resolution times."
     },
     tags: ["Automation", "Roles System", "LegalTech"],
-    image: "/reclamaya_so.png", 
-    bannerImage: "/reclamaya-ban.png",
+    image: "/reclamaya_so.webp", 
+    bannerImage: "/reclamaya-ban.webp",
     color: "from-orange-600/20 to-amber-500/20" 
   },
   {
@@ -46,8 +46,8 @@ export const projectsData = [
         en: "TuLex is a comprehensive solution designed to modernize the daily management of law firms. As a cloud-native ecosystem, it centralizes case control, automates the tracking of procedural deadlines, and facilitates real-time legal team collaboration. Its intuitive interface allows lawyers to have a complete overview of their case portfolio from any device, reducing human error and optimizing the firm's profitability."
     },
     tags: ["Management", "LegalTech", "Platform"],
-    image: "/tullex.png",
-    bannerImage: "/tulex-ban.png",
+    image: "/tulex-banner-final.webp",
+    bannerImage: "/tulex-ban.webp",
     color: "from-[--color-primary]/20 to-orange-500/20" 
   },
   {
@@ -63,8 +63,8 @@ export const projectsData = [
         en: "This platform was custom-designed for the specific needs of the ASIMM Syndicate, providing a robust and secure tool for managing their members' claims. The system digitizes 100% of the process, from document upload to final resolution, integrating perfectly with the syndicate's internal workflows and offering a transparent, fast, and accessible service for workers."
     },
     tags: ["Syndicate", "Custom Portal", "Automation"],
-    image: "/asimm_so.png", 
-    bannerImage: "/asimm-ban.png",
+    image: "/asimm_so.webp", 
+    bannerImage: "/asimm-ban.webp",
     color: "from-red-600/20 to-rose-600/20" 
   },
   {
@@ -80,8 +80,8 @@ export const projectsData = [
         en: "Reclamarte is a LegalTech solution specifically focused on the Workers' Compensation (ART) niche. The system digitizes data capture, simplifies case tracking, and structures communication between the client and the law firm. Like our main automation line, its architecture is designed to reduce management times and scale the firm's operational capacity."
     },
     tags: ["LegalTech", "ART", "Claims"],
-    image: "/reclamarte_so.png", 
-    bannerImage: "/reclamarte-ban.png",
+    image: "/reclamarte_so.webp", 
+    bannerImage: "/reclamarte-ban.webp",
     color: "from-red-500/20 to-orange-600/20" 
   },
   {
@@ -97,8 +97,8 @@ export const projectsData = [
         en: "A content platform designed under the highest standards of web engineering. DevBlog is not just an article repository; it is a demonstration of efficient web architecture. Built on a modern tech stack, it ensures instantaneous load times, an immersive dark mode reading experience, and scalable content management focused on the developer ecosystem."
     },
     tags: ["Web Dev", "Performance", "SEO"],
-    image: "/devblog.png", 
-    bannerImage: "/devblog-ban.png",
+    image: "/devblog.webp", 
+    bannerImage: "/devblog-ban.webp",
     color: "from-fuchsia-600/20 to-purple-600/20" 
   }
 ];
@@ -108,7 +108,7 @@ export const conceptualProjects = [
     id: 'estudio-bejar',
     title: 'Estudio Bejar',
     category: 'Legal / Corporate Law',
-    image: '/bejar.png', 
+    image: '/bejar.webp', 
     tech: ['Astro', 'Tailwind', 'Framer'],
     demoUrl: 'https://bejar-propuesta.vercel.app/'
   },
@@ -116,7 +116,7 @@ export const conceptualProjects = [
     id: 'tognee-asoc',
     title: 'Tognee & Asoc.',
     category: 'Legal / Boutique Firm',
-    image: '/tognee.png',
+    image: '/tognee.webp',
     tech: ['Astro', 'React', 'Tailwind'],
     demoUrl: 'https://tognonato-propuesta.vercel.app/'
   },
@@ -124,7 +124,7 @@ export const conceptualProjects = [
     id: 'brignaleti-abogados',
     title: 'Brignaleti Abogados',
     category: 'Legal / Civil & Family',
-    image: '/brignaleti.png',
+    image: '/brignaleti.webp',
     tech: ['Astro', 'TypeScript', 'UI/UX'],
     demoUrl: 'https://brignardello-propuesta.vercel.app/'
   },
@@ -132,7 +132,7 @@ export const conceptualProjects = [
     id: 'conti-legal',
     title: 'Estudio Conti',
     category: 'Legal / Penal & Criminal',
-    image: '/conti.png',
+    image: '/conti.webp',
     tech: ['Next.js', 'Tailwind', 'Motion'],
     demoUrl: 'https://contreras-propuesta.vercel.app/'
   },
@@ -140,7 +140,7 @@ export const conceptualProjects = [
     id: 'dioanti-partners',
     title: 'Dioanti Partners',
     category: 'Legal / International',
-    image: '/dioanti.png',
+    image: '/dioanti.webp',
     tech: ['Astro', 'React', 'SEO'],
     demoUrl: 'https://diodati-propuesta.vercel.app/'
   },
@@ -148,7 +148,7 @@ export const conceptualProjects = [
     id: 'lm-abogados',
     title: 'LM Abogados',
     category: 'Legal / Full Service',
-    image: '/lm-abogados.png',
+    image: '/lm-abogados.webp',
     tech: ['Astro', 'Tailwind', 'Vercel'],
     demoUrl: 'https://lm-propuesta.vercel.app/'
   }
@@ -208,7 +208,7 @@ export const clientLogos = [
     content: `
       <div class="flex items-center gap-3 text-white select-none">
         <div class="w-8 h-8 md:w-10 md:h-10 shrink-0">
-            <img src="/logo-abogados.png" alt="MGEO Abogados" class="w-full h-full object-contain" />
+            <img src="/logo-abogados.webp" alt="MGEO Abogados" class="w-full h-full object-contain" />
         </div>
         <div class="flex flex-col justify-center text-left">
             <span class="text-sm md:text-base font-bold leading-none tracking-widest uppercase block">MGEO ABOGADOS</span>
@@ -223,7 +223,7 @@ export const clientLogos = [
     content: `
       <div class="flex items-center gap-3 text-white select-none">
         <div class="w-8 h-8 md:w-10 md:h-10 shrink-0">
-            <img src="/logo-sports.png" alt="MGEO Sports" class="w-full h-full object-contain" />
+            <img src="/logo-sports.webp" alt="MGEO Sports" class="w-full h-full object-contain" />
         </div>
         <div class="flex flex-col justify-center text-left">
             <span class="text-sm md:text-base font-bold leading-none tracking-widest uppercase block">MGEO SPORTS</span>
@@ -317,7 +317,7 @@ export const clientLogos = [
       <div class="flex items-center gap-3 text-white select-none">
         <div class="w-8 h-8 md:w-10 md:h-10 shrink-0">
             <img 
-                src="/LogoVanguardiaBlanco.png" 
+                src="/LogoVanguardiaBlanco.webp" 
                 alt="Vanguardia Seguros" 
                 class="w-full h-full object-contain" 
             />
