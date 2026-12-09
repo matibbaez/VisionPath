@@ -4,9 +4,9 @@ import { getLangFromUrl } from '../utils/i18n';
 
 const lang = getLangFromUrl(Astro.url);
 
-const sectionLabel = lang === 'en' ? "CLIENT NETWORK" : "ALIANZAS ESTRATÉGICAS";
-const title1 = lang === 'en' ? "Trusted by" : "Impulsando a";
-const title2 = lang === 'en' ? "leading firms." : "firmas líderes.";
+const sectionLabel = lang === 'en' ? "CLIENTS" : "CLIENTES";
+const title1 = lang === 'en' ? "Firms" : "Trabajamos con";
+const title2 = lang === 'en' ? "we've worked with." : "estudios y empresas.";
 ---
 
 <section id="clientes" class="relative py-24 md:py-32 bg-black overflow-hidden border-t border-white/5">

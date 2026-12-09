@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import Logo from '../../components/Logo.astro';
 import { getLangFromUrl } from '../../utils/i18n';
+import { whatsappUrl } from '../../utils/whatsapp';
 
 export async function getStaticPaths() {
   return ['es', 'en'].map(lang => ({ params: { lang } }));
@@ -12,13 +13,13 @@ const lang = getLangFromUrl(Astro.url);
 const content = {
   es: { 
     title: "Conectá con VisionPath", 
-    subtitle: "Ingeniería digital de precisión.",
-    footer: "VisionPath Systems © 2025 • Buenos Aires / Global"
+    subtitle: "Web, sistemas a medida y automatización.",
+    footer: `VisionPath Systems © ${new Date().getFullYear()} • Buenos Aires / Global`
   },
   en: { 
     title: "Connect with VisionPath", 
-    subtitle: "Precision digital engineering.",
-    footer: "VisionPath Systems © 2025 • Buenos Aires / Worldwide"
+    subtitle: "Websites, custom systems and automation.",
+    footer: `VisionPath Systems © ${new Date().getFullYear()} • Buenos Aires / Worldwide`
   }
 };
 
@@ -33,7 +34,7 @@ const links = [
   },
   { 
     name: "WhatsApp Directo", 
-    url: "https://wa.me/5491153464411",
+    url: whatsappUrl(lang, 'links'),
     icon: "M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479"
   },
   { 

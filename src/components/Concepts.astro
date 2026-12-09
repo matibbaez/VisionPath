@@ -1,24 +1,24 @@
 ---
 import { getLangFromUrl } from '../utils/i18n';
 import { conceptualProjects } from '../data/projects';
+import { whatsappUrl } from '../utils/whatsapp';
 
 const lang = getLangFromUrl(Astro.url);
 
-// Textos dinámicos actualizados sin la palabra "Laboratorio"
-const badgeText = lang === 'en' ? "Private Collection" : "Colección Privada";
-const title1 = lang === 'en' ? "Premium" : "Diseños";
-const title2 = lang === 'en' ? "Layouts." : "Premium.";
-const subtitle = lang === 'en' 
-    ? "High-speed design explorations ready to be adapted to your firm in 48 hours." 
-    : "Arquitecturas de alta velocidad listas para adaptarse a la identidad de tu firma en 48 horas.";
-const demoText = lang === 'en' ? "View Live Demo" : "Visitar Demo";
+const badgeText = lang === 'en' ? "Sample designs" : "Diseños de muestra";
+const title1 = lang === 'en' ? "Sample designs" : "Diseños de muestra";
+const title2 = lang === 'en' ? "for law firms." : "para estudios.";
+const subtitle = lang === 'en'
+    ? "Website proposals for law firms, adaptable to your firm's identity."
+    : "Propuestas de sitio para estudios jurídicos, adaptables a la identidad de tu estudio.";
+const demoText = lang === 'en' ? "See demo" : "Ver demo";
 
-// Textos del Banner CTA
+// Banner CTA
 const ctaTitle = lang === 'en' ? "Looking for a different style?" : "¿Buscás otro estilo?";
-const ctaDesc = lang === 'en' 
-    ? "We have a private catalog with more than 15 additional layouts. Contact us to see more examples tailored for your firm." 
-    : "Contamos con un catálogo privado de más de 15 diseños exclusivos. Consultanos para ver más ejemplos que se ajusten a tu estudio.";
-const ctaButton = lang === 'en' ? "Consult more options" : "Consultar más opciones";
+const ctaDesc = lang === 'en'
+    ? "We have a catalog of custom designs. Tell us what kind of firm you run and we'll send the closest fits."
+    : "Tenemos un catálogo de diseños a medida. Contanos qué tipo de estudio sos y te mandamos los que mejor encajan.";
+const ctaButton = lang === 'en' ? "Ask for more designs" : "Pedir más diseños";
 ---
 
 <section id="concepts" class="relative py-24 md:py-32 bg-black">
@@ -90,7 +90,7 @@ const ctaButton = lang === 'en' ? "Consult more options" : "Consultar más opcio
                     {ctaDesc}
                 </p>
                 
-                <a href="https://wa.me/5491153464411" target="_blank" rel="noopener noreferrer" id="magnetic-btn-concepts" class="group/mag relative inline-flex items-center justify-center px-10 py-4 text-base md:text-lg font-bold text-black bg-white rounded-full overflow-hidden transition-transform hover:scale-105 active:scale-95 shadow-[0_0_40px_-10px_rgba(255,255,255,0.3)] hover:shadow-[0_0_60px_-10px_rgba(255,85,0,0.5)] w-full sm:w-auto">
+                <a href={whatsappUrl(lang, 'concepts')} target="_blank" rel="noopener noreferrer" id="magnetic-btn-concepts" class="group/mag relative inline-flex items-center justify-center px-10 py-4 text-base md:text-lg font-bold text-black bg-white rounded-full overflow-hidden transition-transform hover:scale-105 active:scale-95 shadow-[0_0_40px_-10px_rgba(255,255,255,0.3)] hover:shadow-[0_0_60px_-10px_rgba(255,85,0,0.5)] w-full sm:w-auto">
                     <div class="absolute inset-0 bg-linear-to-r from-[--color-primary] to-orange-500 opacity-0 group-hover/mag:opacity-100 transition-opacity duration-300 ease-out"></div>
                     
                     <span class="relative z-10 flex items-center gap-3 text-black transition-colors">

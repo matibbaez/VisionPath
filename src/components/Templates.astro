@@ -1,6 +1,7 @@
 ---
 // src/components/Templates.astro
 import { getLangFromUrl } from '../utils/i18n';
+import { whatsappUrl } from '../utils/whatsapp';
 const lang = getLangFromUrl(Astro.url);
 
 const templates_es = [
@@ -95,11 +96,11 @@ const templates_en = [
 
 const templates = lang === 'en' ? templates_en : templates_es;
 
-const sectionTag = lang === 'en' ? "RESOURCE LIBRARY" : "LIBRERÍA DE RECURSOS";
+const sectionTag = lang === 'en' ? "SAMPLE DESIGNS" : "DISEÑOS DE MUESTRA";
 const title1 = lang === 'en' ? "Solutions by" : "Soluciones por";
 const title2 = lang === 'en' ? "Industry." : "Industria.";
-const viewCatalog = lang === 'en' ? "View full catalog ->" : "Ver catálogo completo ->";
-const designsCount = lang === 'en' ? "15+ Designs" : "15+ Diseños";
+const viewCatalog = lang === 'en' ? "Ask for the catalog ->" : "Pedir el catálogo ->";
+const designsCount = lang === 'en' ? "Custom design catalog" : "Catálogo de diseños a medida";
 
 ---
 
@@ -121,7 +122,7 @@ const designsCount = lang === 'en' ? "15+ Designs" : "15+ Diseños";
                 </h3>
             </div>
             
-            <a href="#" class="text-sm font-bold text-white border-b border-white/20 pb-1 hover:text-[--color-primary] hover:border-[--color-primary] transition-colors mb-2">
+            <a href={whatsappUrl(lang, 'concepts')} target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-white border-b border-white/20 pb-1 hover:text-[--color-primary] hover:border-[--color-primary] transition-colors mb-2">
                 {viewCatalog}
             </a>
         </div>

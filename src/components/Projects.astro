@@ -3,10 +3,10 @@ import { getLangFromUrl } from '../utils/i18n';
 
 const lang = getLangFromUrl(Astro.url);
 
-const sectionLabel = lang === 'en' ? "CASE STUDIES" : "CASOS DE ÉXITO";
-const title1 = lang === 'en' ? "Engineering that" : "Ingeniería que";
-const title2 = lang === 'en' ? "transforms businesses." : "transforma negocios.";
-const btnText = lang === 'en' ? "View Case" : "Ver Caso";
+const sectionLabel = lang === 'en' ? "CASES" : "CASOS";
+const title1 = lang === 'en' ? "Systems that" : "Sistemas que";
+const title2 = lang === 'en' ? "are already running." : "ya están funcionando.";
+const btnText = lang === 'en' ? "See how we solved it" : "Ver cómo lo resolvimos";
 
 // 1. TUS 6 PROYECTOS PRINCIPALES DE VANGUARDIA (Ya separados y limpios)
 const vanguardProjects = [
@@ -15,8 +15,8 @@ const vanguardProjects = [
     title: "Trust Alliance",
     category: "Startup LegalTech",
     description: lang === 'es' 
-        ? "La nueva generación de servicios legales. Integramos derecho, inteligencia artificial y automatización para transformar los procesos." 
-        : "The new generation of legal services. We integrate law, AI, and automation to transform processes.",
+        ? "Plataforma LegalTech con automatización e IA que da trazabilidad a cada etapa del trámite." 
+        : "LegalTech platform with automation and AI that tracks every stage of a case.",
     image: "/trust-final.webp",
     link: `/${lang}/case/trust-alliance`,
     color: "from-blue-600/20",
@@ -27,8 +27,8 @@ const vanguardProjects = [
     title: "ReclamaYa",
     category: "LegalTech & Automatización",
     description: lang === 'es' 
-        ? "Sistema avanzado de automatización de reclamos con gestión multinivel de referidos y asignación dinámica." 
-        : "Advanced claims automation system with multi-level referral management and dynamic assignment.",
+        ? "Plataforma de reclamos donde brokers, productores y tramitadores trabajan en un solo sistema que asigna cada caso." 
+        : "Claims platform where brokers, producers and handlers work in one system that assigns each case.",
     image: "/reclamaya_so.webp",
     link: `/${lang}/case/reclama-ya`,
     color: "from-orange-600/20",
@@ -39,8 +39,8 @@ const vanguardProjects = [
     title: "TuLex",
     category: "Legal Cloud SaaS",
     description: lang === 'es' 
-        ? "El ecosistema definitivo para la gestión integral y operativa de estudios jurídicos." 
-        : "The definitive ecosystem for comprehensive law firm management and operations.",
+        ? "Sistema en la nube para la gestión diaria de un estudio jurídico: clientes, expedientes, vencimientos y tareas." 
+        : "Cloud system for a law firm's daily management: clients, case files, deadlines and daily tasks.",
     image: "/tulex-banner-final.webp",
     link: `/${lang}/case/tulex`,
     color: "from-[--color-primary]/20",
@@ -51,8 +51,8 @@ const vanguardProjects = [
     title: "Portal Sindical ASIMM",
     category: "Plataforma Institucional",
     description: lang === 'es' 
-        ? "Sistema de gestión y automatización de reclamos desarrollado exclusivamente para el sindicato ASIM." 
-        : "Claims management and automation system developed exclusively for the ASIM syndicate.",
+        ? "Portal donde los afiliados cargan reclamos y siguen el trámite online, de la documentación a la resolución." 
+        : "Portal where members file claims and track them online, from documents to resolution.",
     image: "/asimm_so.webp",
     link: `/${lang}/case/portal-asimm`,
     color: "from-red-600/20",
@@ -63,8 +63,8 @@ const vanguardProjects = [
     title: "Reclamarte",
     category: "Sistemas ART",
     description: lang === 'es' 
-        ? "Arquitectura especializada en la automatización y gestión de reclamos por accidentes de trabajo." 
-        : "Specialized architecture for the automation and management of workers' compensation claims.",
+        ? "Sistema para estudios que llevan accidentes de trabajo (ART): carga de datos, seguimiento de expedientes y comunicación con el cliente." 
+        : "System for firms handling workers' comp (ART) cases: data capture, case tracking and client communication.",
     image: "/reclamarte_so.webp",
     link: `/${lang}/case/reclamarte`,
     color: "from-red-500/20",
@@ -75,8 +75,8 @@ const vanguardProjects = [
     title: "DevBlog",
     category: "Tech Hub & Content",
     description: lang === 'es' 
-        ? "Plataforma de contenido técnico y desarrollo, optimizada para rendimiento extremo y SEO estructural." 
-        : "Technical and development content platform, optimized for extreme performance and structural SEO.",
+        ? "Blog técnico hecho con Astro: carga muy rápida, modo oscuro y contenido fácil de ampliar." 
+        : "Technical blog built with Astro: very fast, dark mode, easy to extend.",
     image: "/devblog.webp",
     link: `/${lang}/case/devblog`,
     color: "from-fuchsia-600/20",
@@ -118,7 +118,7 @@ const productionProjects = [
     name: "Leonardo Pérez Abogados", 
     category: lang === 'es' ? "Derecho Penal & Civil" : "Criminal & Civil Law", 
     image: "/leonardo-perez.webp", 
-    link: "#",
+    link: null,
     tags: ["Penal", "Civil", "Litigios"]
   }
 ];
@@ -190,21 +190,21 @@ const productionProjects = [
                         {lang === 'en' ? "Live Production Platforms" : "Plataformas en Producción"}
                     </h3>
                     <p class="text-sm text-gray-500 font-light mt-1">
-                        {lang === 'en' ? "Active high-end solutions powering leading firms." : "Soluciones integrales activas impulsando firmas líderes."}
+                        {lang === 'en' ? "Live sites and platforms for firms and companies." : "Sitios y plataformas activos de estudios y empresas."}
                     </p>
                 </div>
                 <div class="text-xs font-mono text-gray-600 uppercase tracking-widest">
-                    /// {lang === 'en' ? "VERIFIED DEPLOYMENTS" : "DESPLIEGUES VERIFICADOS"}
+                    /// {lang === 'en' ? "IN PRODUCTION" : "EN PRODUCCIÓN"}
                 </div>
             </div>
 
             <!-- Grilla 2 columnas con Thumbnails -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6">
-                {productionProjects.map((p) => (
-                    <a 
-                        href={p.link} 
-                        target="_blank" 
-                        rel="noopener noreferrer"
+                {productionProjects.map((p) => {
+                    const Tag = p.link ? 'a' : 'div';
+                    return (
+                    <Tag 
+                        {...(p.link ? { href: p.link, target: '_blank', rel: 'noopener noreferrer' } : {})}
                         class="group relative flex flex-col sm:flex-row items-center gap-5 p-4 md:p-5 rounded-2xl bg-[#0A0A0A] border border-white/5 hover:border-white/10 transition-all duration-500 overflow-hidden"
                     >
                         <div class="w-full sm:w-36 h-48 sm:h-28 rounded-xl overflow-hidden shrink-0 border border-white/5 relative bg-[#050505]">
@@ -228,11 +228,13 @@ const productionProjects = [
                                     </p>
                                 </div>
                                 
+                                {p.link && (
                                 <div class="hidden sm:flex items-center justify-center w-10 h-10 rounded-full border border-white/10 group-hover:border-[--color-primary] group-hover:bg-[--color-primary]/10 transition-colors shrink-0">
                                     <svg class="w-4 h-4 text-gray-500 group-hover:text-[--color-primary] transition-all transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                                     </svg>
                                 </div>
+                                )}
                             </div>
 
                             <div class="mt-4 sm:mt-2 flex items-center gap-2 bg-white/5 w-fit px-2.5 py-1 rounded border border-white/5">
@@ -250,8 +252,9 @@ const productionProjects = [
                                 ))}
                             </div>
                         </div>
-                    </a>
-                ))}
+                    </Tag>
+                    );
+                })}
             </div>
 
         </div>

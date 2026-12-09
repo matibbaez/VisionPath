@@ -3,22 +3,22 @@ import { getLangFromUrl } from '../utils/i18n';
 const lang = getLangFromUrl(Astro.url);
 
 const steps_es = [
-  { number: "01", title: "Discovery & Estrategia", desc: "No tiramos código a ciegas. Analizamos tu modelo de negocio, tu competencia y tus cuellos de botella para diseñar una arquitectura que resuelva problemas reales." },
-  { number: "02", title: "UX/UI Industrial", desc: "Diseñamos interfaces que no solo se ven bien, sino que convierten. Sistemas de diseño atómicos, prototipado de alta fidelidad y micro-interacciones que guían al usuario." },
-  { number: "03", title: "Ingeniería de Precisión", desc: "Desarrollo sobre Astro y React. Optimizamos cada línea de código para lograr tiempos de carga bajo 0.5s. Seguridad bancaria y escalabilidad nativa." },
-  { number: "04", title: "Despliegue & Escala", desc: "Infraestructura global en el borde (Edge). Tu sitio vive en servidores de todo el mundo para una disponibilidad del 99.9%. Monitoreo 24/7 y optimización continua." }
+  { number: "01", title: "Diagnóstico", desc: "Una reunión para entender cómo trabajás hoy: qué se carga a mano, dónde se traba un trámite, qué te preguntan siempre los clientes. De ahí sale el alcance y el presupuesto." },
+  { number: "02", title: "Diseño", desc: "Armamos las pantallas y las revisás con nosotros antes de programar. Ves cómo va a quedar y ajustamos." },
+  { number: "03", title: "Desarrollo", desc: "Programamos con Astro y React. Cuidamos la velocidad de carga y los permisos por usuario." },
+  { number: "04", title: "Puesta en marcha", desc: "Publicamos, capacitamos a tu equipo y damos soporte continuo." }
 ];
 
 const steps_en = [
-  { number: "01", title: "Discovery & Strategy", desc: "We don't code blindly. We analyze your business model, competitors, and bottlenecks to design an architecture that solves real problems." },
-  { number: "02", title: "Industrial UX/UI", desc: "We design interfaces that convert. Atomic design systems, high-fidelity prototyping, and micro-interactions that guide the user." },
-  { number: "03", title: "Precision Engineering", desc: "Development on Astro and React. We optimize every line of code to achieve load times under 0.5s. Bank-grade security and native scalability." },
-  { number: "04", title: "Deploy & Scale", desc: "Global Edge infrastructure. Your site lives on servers worldwide for 99.9% uptime. 24/7 monitoring and continuous optimization." }
+  { number: "01", title: "Discovery", desc: "One meeting to understand how you work today: what's entered by hand, where a case gets stuck, what clients keep asking. Scope and quote come from that." },
+  { number: "02", title: "Design", desc: "We build the screens and you review them before we write code. You see how it will look and we adjust." },
+  { number: "03", title: "Development", desc: "We build with Astro and React, with attention to load speed and per-user permissions." },
+  { number: "04", title: "Launch", desc: "We go live, train your team and provide ongoing support." }
 ];
 
 const steps = lang === 'en' ? steps_en : steps_es;
-const headerTitle = lang === 'en' ? "Concept to" : "Del concepto al";
-const headerHighlight = lang === 'en' ? "live system." : "sistema en vivo.";
+const headerTitle = lang === 'en' ? "From first call to a" : "De la primera charla al";
+const headerHighlight = lang === 'en' ? "working system." : "sistema funcionando.";
 ---
 
 <section id="workflow" class="py-24 md:py-32 bg-black relative">

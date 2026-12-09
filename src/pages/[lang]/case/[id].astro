@@ -4,6 +4,7 @@ import Layout from '../../../layouts/Layout.astro';
 import Navbar from '../../../components/Navbar.astro';
 import Footer from '../../../components/Footer.astro';
 import { projectsData } from '../../../data/projects';
+import { whatsappUrl } from '../../../utils/whatsapp';
 
 // 1. Definimos la "forma" de un Proyecto para que TypeScript entienda
 interface Project {
@@ -32,8 +33,8 @@ const { project, lang } = Astro.props as { project: Project, lang: 'es' | 'en' }
 
 // Textos traducidos simples para la UI de esta página
 const ui = {
-    es: { back: "← Volver al inicio", challenge: "El Desafío", solution: "La Solución", result: "El Resultado" },
-    en: { back: "← Back to home", challenge: "The Challenge", solution: "The Solution", result: "The Result" }
+    es: { back: "← Volver al inicio", about: "Sobre el proyecto", stack: "Tecnologías", ctaTitle: "¿Tenés un caso parecido?", ctaText: "Contanos qué querés resolver y te respondemos en 24 horas hábiles.", ctaButton: "Contanos tu caso" },
+    en: { back: "← Back to home", about: "About the project", stack: "Tech stack", ctaTitle: "Have a similar case?", ctaText: "Tell us what you need to solve and we'll reply within 24 business hours.", ctaButton: "Tell us your case" }
 };
 
 // Como ya le dijimos que 'lang' es 'es' o 'en', esta línea ya no da error
@@ -82,13 +83,12 @@ const content = project.fullContent[lang];
         <div class="max-w-3xl mx-auto px-6 text-gray-300 leading-relaxed text-lg md:text-xl space-y-12">
             
             <div class="p-8 rounded-3xl bg-[#0A0A0A] border border-white/10">
-                <h3 class="text-2xl font-bold text-white mb-4">{t.challenge}</h3>
+                <h3 class="text-2xl font-bold text-white mb-4">{t.about}</h3>
                 <p>{content}</p>
-                <p class="mt-4 opacity-50 italic"></p>
             </div>
 
             <div>
-                <h3 class="text-sm font-mono text-gray-500 uppercase tracking-widest mb-4">Tech Stack</h3>
+                <h3 class="text-sm font-mono text-gray-500 uppercase tracking-widest mb-4">{t.stack}</h3>
                 <div class="flex flex-wrap gap-3">
                     {/* Al tener la interfaz Project, TypeScript ya sabe que 'tag' es un string */}
                     {project.tags.map((tag: string) => (
@@ -97,6 +97,19 @@ const content = project.fullContent[lang];
                         </span>
                     ))}
                 </div>
+            </div>
+
+            <div class="p-8 rounded-3xl border border-[--color-primary]/30 bg-[--color-primary]/5 text-center">
+                <h3 class="text-2xl font-bold text-white mb-3">{t.ctaTitle}</h3>
+                <p class="text-base md:text-lg text-gray-400 mb-6">{t.ctaText}</p>
+                <a
+                    href={whatsappUrl(lang, 'case', title)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center justify-center px-8 py-4 bg-white text-black font-bold rounded-full hover:scale-105 transition-transform"
+                >
+                    {t.ctaButton}
+                </a>
             </div>
 
         </div>

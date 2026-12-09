@@ -4,70 +4,70 @@ const lang = getLangFromUrl(Astro.url);
 
 const services_es = [
   {
-    title: "Ingeniería Web High-End",
-    desc: "No hacemos 'páginas web'. Construimos plataformas digitales ultrarrápidas. Arquitectura JAMstack, renderizado híbrido y optimización de núcleo.",
+    title: "Web de alto rendimiento",
+    desc: "Sitios que cargan rápido, se ven bien en el celular y aparecen en Google. Hechos con Astro y React, sin plantillas.",
     icon: "code",
-    tags: ["Astro", "React", "TypeScript", "Tailwind"],
+    tags: ["Astro", "React", "TypeScript"],
     colSpan: "md:col-span-2",
   },
   {
-    title: "UI/UX System Design",
-    desc: "Interfaces que se sienten vivas. Micro-interacciones, sistemas de diseño escalables y accesibilidad nativa.",
-    icon: "design",
-    tags: ["Figma", "Motion", "System"],
+    title: "Sistemas a medida",
+    desc: "Paneles de gestión, portales de clientes y plataformas internas pensadas para cómo trabajás: roles, expedientes, documentos, reportes.",
+    icon: "system",
+    tags: ["React", "Node.js", "PostgreSQL", "Supabase"],
     colSpan: "md:col-span-1",
   },
   {
-    title: "Mobile Solutions",
-    desc: "Aplicaciones nativas y PWAs que funcionan en cualquier dispositivo con una sola base de código eficiente.",
-    icon: "mobile",
-    tags: ["Ionic", "React Native", "PWA"],
+    title: "Automatización de procesos",
+    desc: "Pasamos a sistema lo que hoy se hace a mano: cargas, asignación de casos, avisos y seguimiento.",
+    icon: "automation",
+    tags: ["Node.js", "Supabase", "PostgreSQL"],
     colSpan: "md:col-span-1",
   },
   {
-    title: "Data & SEO Growth",
-    desc: "Estrategias basadas en datos. Tu web no solo debe verse bien, debe dominar los motores de búsqueda.",
+    title: "Diseño y posicionamiento",
+    desc: "Interfaces claras, versión mobile y SEO técnico para que te encuentren y te entiendan en segundos.",
     icon: "chart",
-    tags: ["Analytics", "SEO Técnico", "CRO"],
+    tags: ["Astro", "TypeScript", "SEO técnico"],
     colSpan: "md:col-span-2",
   },
 ];
 
 const services_en = [
   {
-    title: "High-End Web Engineering",
-    desc: "We don't do basic websites. We build ultra-fast digital platforms. JAMstack architecture, hybrid rendering, and core web vitals optimization.",
+    title: "High-performance websites",
+    desc: "Fast-loading sites that work on mobile and show up on Google. Built with Astro and React, no templates.",
     icon: "code",
-    tags: ["Astro", "React", "TypeScript", "Tailwind"],
+    tags: ["Astro", "React", "TypeScript"],
     colSpan: "md:col-span-2",
   },
   {
-    title: "UI/UX System Design",
-    desc: "Interfaces that feel alive. Micro-interactions, scalable design systems, and native accessibility.",
-    icon: "design",
-    tags: ["Figma", "Motion", "System"],
+    title: "Custom systems",
+    desc: "Dashboards, client portals and internal tools built around how you work: roles, case files, documents, reports.",
+    icon: "system",
+    tags: ["React", "Node.js", "PostgreSQL", "Supabase"],
     colSpan: "md:col-span-1",
   },
   {
-    title: "Mobile Solutions",
-    desc: "Native apps and PWAs that work on any device with a single, efficient codebase.",
-    icon: "mobile",
-    tags: ["Ionic", "React Native", "PWA"],
+    title: "Process automation",
+    desc: "We turn manual work into a system: data entry, case assignment, notifications and follow-up.",
+    icon: "automation",
+    tags: ["Node.js", "Supabase", "PostgreSQL"],
     colSpan: "md:col-span-1",
   },
   {
-    title: "Data & SEO Growth",
-    desc: "Data-driven strategies. Your web shouldn't just look good, it must dominate search engines.",
+    title: "Design and search visibility",
+    desc: "Clear interfaces, mobile-ready and technical SEO, so people find you and get it in seconds.",
     icon: "chart",
-    tags: ["Analytics", "Technical SEO", "CRO"],
+    tags: ["Astro", "TypeScript", "Technical SEO"],
     colSpan: "md:col-span-2",
   },
 ];
 
 const services = lang === 'en' ? services_en : services_es;
-const title = lang === 'en' ? "We design your brand's" : "Diseñamos el";
-const highlight = lang === 'en' ? "future." : "futuro";
-const subtitle = lang === 'en' ? "" : "de tu marca.";
+const title = lang === 'en' ? "Software that" : "Software que";
+const highlight = lang === 'en' ? "fixes how you work." : "resuelve tu operación.";
+const subtitle = "";
 ---
 
 <section id="servicios" class="py-32 relative overflow-hidden bg-black">
@@ -79,7 +79,7 @@ const subtitle = lang === 'en' ? "" : "de tu marca.";
   <div class="max-w-7xl mx-auto px-6 relative z-10">
     
     <div class="mb-16 md:mb-24">
-        <span class="text-[--color-primary] font-mono text-sm tracking-widest uppercase mb-4 block">/// {lang === 'en' ? 'SYSTEM CAPABILITIES' : 'CAPACIDADES DEL SISTEMA'}</span>
+        <span class="text-[--color-primary] font-mono text-sm tracking-widest uppercase mb-4 block">/// {lang === 'en' ? 'WHAT WE DO' : 'QUÉ HACEMOS'}</span>
         <h2 class="text-4xl md:text-6xl font-bold text-white tracking-tight">
            {title} <span class="text-glow-pop">{highlight}</span> <br/>
            {subtitle}
@@ -99,6 +99,8 @@ const subtitle = lang === 'en' ? "" : "de tu marca.";
                     {service.icon === 'code' && (<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>)}
                     {service.icon === 'design' && (<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" /></svg>)}
                     {service.icon === 'mobile' && (<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>)}
+                    {service.icon === 'system' && (<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01" /></svg>)}
+                    {service.icon === 'automation' && (<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>)}
                     {service.icon === 'chart' && (<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>)}
                 </div>
                 <h3 class="text-2xl font-bold text-white mb-3">{service.title}</h3>

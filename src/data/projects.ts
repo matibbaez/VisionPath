@@ -4,14 +4,14 @@ export const projectsData = [
     title: { es: "Trust Alliance", en: "Trust Alliance" },
     category: { es: "Startup LegalTech", en: "LegalTech Startup" },
     description: { 
-        es: "La nueva generación de servicios legales. Integramos derecho, inteligencia artificial y automatización para transformar los procesos.", 
-        en: "The new generation of legal services. We integrate law, AI, and automation to transform processes." 
+        es: "Plataforma LegalTech con automatización e IA que da trazabilidad a cada etapa del trámite.", 
+        en: "LegalTech platform with automation and AI that tracks every stage of a case." 
     },
     fullContent: {
-        es: "Trust Alliance nace con la misión de revolucionar la prestación de servicios legales. A través de una arquitectura de software de última generación, integramos inteligencia artificial y flujos de trabajo automatizados para ofrecer a los clientes una experiencia sin precedentes. El sistema garantiza trazabilidad absoluta en cada etapa del proceso, eliminando la burocracia tradicional y estableciendo un nuevo estándar de agilidad y transparencia en el mercado LegalTech.",
-        en: "Trust Alliance was born with the mission to revolutionize legal service delivery. Through next-generation software architecture, we integrate artificial intelligence and automated workflows to offer clients an unprecedented experience. The system guarantees absolute traceability at every stage of the process, eliminating traditional bureaucracy and setting a new standard for agility and transparency in the LegalTech market."
+        es: "Trust Alliance es una plataforma LegalTech que integra inteligencia artificial y flujos de trabajo automatizados en la prestación de servicios legales. El sistema deja registro de cada etapa del proceso y reduce la burocracia del trámite tradicional.",
+        en: "Trust Alliance is a LegalTech platform that brings artificial intelligence and automated workflows into legal service delivery. The system keeps a record of every stage of the process and cuts down the paperwork of traditional procedures."
     },
-    tags: ["Data Analytics", "Marketing", "SaaS"],
+        tags: ["Data Analytics", "Marketing", "SaaS"],
     image: "/trust-final.webp",
     bannerImage: "/trust-final.webp",
     color: "from-blue-600/20 to-indigo-900/20" 
@@ -21,14 +21,14 @@ export const projectsData = [
     title: { es: "ReclamaYa", en: "ReclamaYa" },
     category: { es: "LegalTech & Automatización", en: "LegalTech & Automation" },
     description: { 
-        es: "Sistema avanzado de automatización de reclamos con gestión multinivel de referidos y asignación dinámica.", 
-        en: "Advanced claims automation system with multi-level referral management and dynamic assignment." 
+        es: "Plataforma de reclamos donde brokers, productores y tramitadores trabajan en un solo sistema que asigna cada caso.", 
+        en: "Claims platform where brokers, producers and handlers work in one system that assigns each case." 
     },
     fullContent: {
-        es: "ReclamaYa es una plataforma inteligente desarrollada para escalar operaciones legales. Su arquitectura central incluye una compleja gestión de referidos y roles: los brokers administran a sus productores, quienes a su vez cargan y monitorean sus casos. En paralelo, un sistema de administración asigna dinámicamente las tareas a los tramitadores. Todo este ecosistema digital elimina los cuellos de botella administrativos y acelera drásticamente los tiempos de resolución.",
-        en: "ReclamaYa is an intelligent platform developed to scale legal operations. Its core architecture includes complex referral and role management: brokers manage their producers, who in turn upload and monitor their cases. In parallel, an administration system dynamically assigns tasks to handlers. This entire digital ecosystem eliminates administrative bottlenecks and dramatically accelerates resolution times."
+        es: "ReclamaYa es una plataforma para escalar operaciones legales. Maneja referidos y roles: los brokers administran a sus productores, y estos cargan y siguen sus casos. En paralelo, un panel de administración asigna las tareas a los tramitadores. Así se eliminan cuellos de botella administrativos y se acortan los tiempos de resolución.",
+        en: "ReclamaYa is a platform for scaling legal operations. It handles referrals and roles: brokers manage their producers, who upload and track their cases. In parallel, an admin panel assigns tasks to handlers. This removes administrative bottlenecks and shortens resolution times."
     },
-    tags: ["Automation", "Roles System", "LegalTech"],
+        tags: ["Automation", "Roles System", "LegalTech"],
     image: "/reclamaya_so.webp", 
     bannerImage: "/reclamaya-ban.webp",
     color: "from-orange-600/20 to-amber-500/20" 
@@ -38,14 +38,14 @@ export const projectsData = [
     title: { es: "TuLex", en: "TuLex" },
     category: { es: "Legal Cloud SaaS", en: "Legal Cloud SaaS" },
     description: { 
-        es: "El ecosistema definitivo para la gestión integral y operativa de estudios jurídicos.", 
-        en: "The definitive ecosystem for comprehensive law firm management and operations." 
+        es: "Sistema en la nube para la gestión diaria de un estudio jurídico: clientes, expedientes, vencimientos y tareas.", 
+        en: "Cloud system for a law firm's daily management: clients, case files, deadlines and daily tasks." 
     },
     fullContent: {
-        es: "TuLex es una solución integral diseñada para modernizar la gestión diaria de los estudios jurídicos. Como un ecosistema nativo en la nube, centraliza el control de expedientes, automatiza el seguimiento de plazos procesales y facilita la colaboración del equipo legal en tiempo real. Su interfaz intuitiva permite a los abogados tener una visión completa de su cartera de casos desde cualquier dispositivo, reduciendo el margen de error humano y optimizando la rentabilidad del estudio.",
-        en: "TuLex is a comprehensive solution designed to modernize the daily management of law firms. As a cloud-native ecosystem, it centralizes case control, automates the tracking of procedural deadlines, and facilitates real-time legal team collaboration. Its intuitive interface allows lawyers to have a complete overview of their case portfolio from any device, reducing human error and optimizing the firm's profitability."
+        es: "TuLex es un sistema en la nube para la gestión diaria de un estudio jurídico. Reúne en un solo lugar clientes, expedientes, vencimientos y tareas diarias, para que todo el equipo trabaje sobre la misma información desde cualquier dispositivo.",
+        en: "TuLex is a cloud system for a law firm's daily management. It brings clients, case files, deadlines and daily tasks into one place, so the whole team works from the same information on any device."
     },
-    tags: ["Management", "LegalTech", "Platform"],
+        tags: ["Management", "LegalTech", "Platform"],
     image: "/tulex-banner-final.webp",
     bannerImage: "/tulex-ban.webp",
     color: "from-[--color-primary]/20 to-orange-500/20" 
@@ -55,14 +55,14 @@ export const projectsData = [
     title: { es: "Portal Sindical ASIMM", en: "ASIMM Syndicate Portal" },
     category: { es: "Plataforma Institucional", en: "Institutional Platform" },
     description: { 
-        es: "Sistema de gestión y automatización de reclamos desarrollado exclusivamente para el sindicato ASIMM.", 
-        en: "Claims management and automation system developed exclusively for the ASIMM syndicate." 
+        es: "Portal donde los afiliados cargan reclamos y siguen el trámite online, de la documentación a la resolución.", 
+        en: "Portal where members file claims and track them online, from documents to resolution." 
     },
     fullContent: {
-        es: "Esta plataforma fue diseñada a medida para las necesidades específicas del Sindicato ASIMM, brindando una herramienta robusta y segura para la gestión de reclamos de sus afiliados. El sistema digitaliza el 100% del proceso, desde la carga documental hasta la resolución final, integrándose perfectamente con los flujos de trabajo internos del sindicato y ofreciendo un servicio transparente, rápido y accesible para los trabajadores.",
-        en: "This platform was custom-designed for the specific needs of the ASIMM Syndicate, providing a robust and secure tool for managing their members' claims. The system digitizes 100% of the process, from document upload to final resolution, integrating perfectly with the syndicate's internal workflows and offering a transparent, fast, and accessible service for workers."
+        es: "Portal desarrollado a medida para el Sindicato ASIMM para gestionar los reclamos de sus afiliados. El sistema digitaliza el proceso completo, desde la carga de documentación hasta la resolución, y se integra con los flujos de trabajo internos del sindicato.",
+        en: "Portal built for the ASIMM union to manage its members' claims. The system digitizes the whole process, from document upload to resolution, and fits into the union's internal workflows."
     },
-    tags: ["Syndicate", "Custom Portal", "Automation"],
+        tags: ["Syndicate", "Custom Portal", "Automation"],
     image: "/asimm_so.webp", 
     bannerImage: "/asimm-ban.webp",
     color: "from-red-600/20 to-rose-600/20" 
@@ -72,14 +72,14 @@ export const projectsData = [
     title: { es: "Reclamarte", en: "Reclamarte" },
     category: { es: "Sistemas ART", en: "Workers' Comp Systems" },
     description: { 
-        es: "Arquitectura especializada en la automatización y gestión de reclamos por accidentes de trabajo.", 
-        en: "Specialized architecture for the automation and management of workers' compensation claims." 
+        es: "Sistema para estudios que llevan accidentes de trabajo (ART): carga de datos, seguimiento de expedientes y comunicación con el cliente.", 
+        en: "System for firms handling workers' comp (ART) cases: data capture, case tracking and client communication." 
     },
     fullContent: {
-        es: "Reclamarte es una solución LegalTech enfocada específicamente en el nicho de Accidentes de Riesgos de Trabajo (ART). El sistema digitaliza la captura de datos, simplifica el seguimiento de expedientes y estructura la comunicación entre el cliente y el estudio jurídico. Al igual que nuestra línea principal de automatización, su arquitectura está diseñada para reducir los tiempos de gestión y escalar la capacidad operativa del estudio.",
-        en: "Reclamarte is a LegalTech solution specifically focused on the Workers' Compensation (ART) niche. The system digitizes data capture, simplifies case tracking, and structures communication between the client and the law firm. Like our main automation line, its architecture is designed to reduce management times and scale the firm's operational capacity."
+        es: "Reclamarte es una solución LegalTech para estudios que llevan casos de accidentes de trabajo (ART). Digitaliza la carga de datos, simplifica el seguimiento de expedientes y ordena la comunicación entre el cliente y el estudio, para reducir los tiempos de gestión y ampliar la capacidad operativa.",
+        en: "Reclamarte is a LegalTech solution for firms handling workplace accident (ART) cases. It digitizes data capture, simplifies case tracking and organizes communication between client and firm, to cut management time and expand operating capacity."
     },
-    tags: ["LegalTech", "ART", "Claims"],
+        tags: ["LegalTech", "ART", "Claims"],
     image: "/reclamarte_so.webp", 
     bannerImage: "/reclamarte-ban.webp",
     color: "from-red-500/20 to-orange-600/20" 
@@ -89,14 +89,14 @@ export const projectsData = [
     title: { es: "DevBlog", en: "DevBlog" },
     category: { es: "Tech Hub & Content", en: "Tech Hub & Content" },
     description: { 
-        es: "Plataforma de contenido técnico y desarrollo, optimizada para rendimiento extremo y SEO estructural.", 
-        en: "Technical and development content platform, optimized for extreme performance and structural SEO." 
+        es: "Blog técnico hecho con Astro: carga muy rápida, modo oscuro y contenido fácil de ampliar.", 
+        en: "Technical blog built with Astro: very fast, dark mode, easy to extend." 
     },
     fullContent: {
-        es: "Una plataforma de contenido diseñada bajo los más altos estándares de ingeniería web. DevBlog no es solo un repositorio de artículos, es una demostración de arquitectura web eficiente. Construido con una base tecnológica moderna, asegura tiempos de carga instantáneos, una experiencia de lectura inmersiva en modo oscuro y una gestión de contenido escalable enfocada en el ecosistema de desarrolladores.",
-        en: "A content platform designed under the highest standards of web engineering. DevBlog is not just an article repository; it is a demonstration of efficient web architecture. Built on a modern tech stack, it ensures instantaneous load times, an immersive dark mode reading experience, and scalable content management focused on the developer ecosystem."
+        es: "DevBlog es una plataforma de contenido técnico para el ecosistema de desarrolladores, construida con Astro. Prioriza la velocidad de carga, ofrece una lectura cómoda en modo oscuro y permite sumar contenido de forma ordenada.",
+        en: "DevBlog is a technical content platform for the developer community, built with Astro. It prioritizes load speed, offers comfortable dark-mode reading and makes it easy to add content in an orderly way."
     },
-    tags: ["Web Dev", "Performance", "SEO"],
+        tags: ["Web Dev", "Performance", "SEO"],
     image: "/devblog.webp", 
     bannerImage: "/devblog-ban.webp",
     color: "from-fuchsia-600/20 to-purple-600/20" 
