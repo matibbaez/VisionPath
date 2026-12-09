@@ -10,6 +10,7 @@ interface Project {
     id: string;
     title: { es: string; en: string };
     category: { es: string; en: string };
+    description: { es: string; en: string };
     fullContent: { es: string; en: string };
     tags: string[];
     image: string;
@@ -45,7 +46,10 @@ const content = project.fullContent[lang];
 
 ---
 
-<Layout title={`${title} | VisionPath Case Study`}>
+<Layout
+    title={lang === 'es' ? `${title} | Caso de estudio VisionPath` : `${title} | VisionPath Case Study`}
+    description={`${title} — ${project.description[lang]}`}
+>
     <Navbar />
     
     <main class="bg-black min-h-screen pt-32 pb-20">

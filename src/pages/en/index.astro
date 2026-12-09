@@ -6,15 +6,16 @@ import Services from '../../components/Services.astro';
 import Projects from '../../components/Projects.astro';
 import TechStack from '../../components/TechStack.astro';
 import Contact from '../../components/Contact.astro';
-import Templates from '../../components/Templates.astro';
 import Workflow from '../../components/Workflow.astro';
-import Trust from '../../components/Trust.astro';
 import Footer from '../../components/Footer.astro';
 import Concepts from '../../components/Concepts.astro';
 import ClientLogos from '../../components/ClientLogos.astro';
 ---
 
-<Layout title="VisionPath | Digital Product Studio">
+<Layout
+	title="VisionPath | Digital Product Studio"
+	description="We design and build custom software, automations and web platforms for law firms, SMEs and startups. Tell us about your project."
+>
 	<Navbar />
 	<main>
 		<Hero />
@@ -24,8 +25,6 @@ import ClientLogos from '../../components/ClientLogos.astro';
         <Projects />
         <ClientLogos />
         <Concepts />
-        <!-- <Trust /> -->
-        <!-- <Templates /> -->
         <Contact />
         <Footer />
 	</main>

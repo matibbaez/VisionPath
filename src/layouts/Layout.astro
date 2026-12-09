@@ -7,38 +7,85 @@ import CookieBanner from '../components/CookieBanner.astro';
 
 interface Props {
     title: string;
+    description?: string;
+    /** Evita indexar la página (p. ej. 404) y omite canonical/hreflang */
+    noindex?: boolean;
 }
 
-const { title } = Astro.props;
-const lang = getLangFromUrl(Astro.url);
+const defaultDescriptions = {
+    es: 'VisionPath | Estudio de producto digital. Convertimos la complejidad en ventaja competitiva con software a medida.',
+    en: 'VisionPath | Digital Product Studio. We turn complexity into competitive advantage with custom software.',
+} as const;
 
-const socialImage = new URL('/og-image.png', Astro.site || Astro.url).toString();
+const lang = getLangFromUrl(Astro.url);
+const { title, noindex = false } = Astro.props;
+const description = Astro.props.description ?? defaultDescriptions[lang];
+
+const site = Astro.site ?? Astro.url;
+const socialImage = new URL('/og-image.png', site).toString();
+const ogLocale = lang === 'en' ? 'en_US' : 'es_AR';
+const ogLocaleAlternate = lang === 'en' ? 'es_AR' : 'en_US';
+
+// Los slugs legales cambian según el idioma; el resto de las rutas solo cambia el prefijo.
+const legalSlugs: Record<string, string> = {
+    privacidad: 'privacy',
+    privacy: 'privacidad',
+    terminos: 'terms',
+    terms: 'terminos',
+};
+const segments = Astro.url.pathname.split('/');
+const hasLangPrefix = segments[1] === 'es' || segments[1] === 'en';
+
+const pathFor = (target: 'es' | 'en') => {
+    const parts = [...segments];
+    parts[1] = target;
+    if (target !== lang && parts[2] === 'legal' && legalSlugs[parts[3]]) {
+        parts[3] = legalSlugs[parts[3]];
+    }
+    return parts.join('/');
+};
+
+const canonical = !noindex && hasLangPrefix ? new URL(Astro.url.pathname, site).toString() : null;
+const alternates = !noindex && hasLangPrefix
+    ? (['es', 'en'] as const).map((l) => ({ lang: l, href: new URL(pathFor(l), site).toString() }))
+    : [];
+const xDefault = alternates.find((a) => a.lang === 'es')?.href;
 ---
 
 <!doctype html>
 <html lang={lang} class="scroll-smooth overflow-x-hidden">
     <head>
         <meta charset="UTF-8" />
-        <meta name="description" content="VisionPath | Digital Product Studio. Transformamos complejidad en ventaja competitiva." />
+        <meta name="description" content={description} />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <link rel="icon" type="image/svg+xml" href="/logoVP.png" />
+        {noindex && <meta name="robots" content="noindex" />}
+        <link rel="icon" type="image/png" href="/logoVP.png" />
         <meta name="generator" content={Astro.generator} />
+
+        {canonical && <link rel="canonical" href={canonical} />}
+        {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
+        {xDefault && <link rel="alternate" hreflang="x-default" href={xDefault} />}
         
         <meta property="og:type" content="website" />
-        <meta property="og:url" content={Astro.url} />
+        <meta property="og:site_name" content="VisionPath" />
+        <meta property="og:locale" content={ogLocale} />
+        <meta property="og:locale:alternate" content={ogLocaleAlternate} />
+        <meta property="og:url" content={canonical ?? Astro.url} />
         <meta property="og:title" content={title} />
-        <meta property="og:description" content="VisionPath | Digital Product Studio. Ingeniería de software high-end para marcas globales." />
+        <meta property="og:description" content={description} />
         <meta property="og:image" content={socialImage} />
 
-        <meta property="twitter:card" content="summary_large_image" />
-        <meta property="twitter:url" content={Astro.url} />
-        <meta property="twitter:title" content={title} />
-        <meta property="twitter:description" content="VisionPath | Digital Product Studio. Ingeniería de software high-end para marcas globales." />
-        <meta property="twitter:image" content={socialImage} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:url" content={canonical ?? Astro.url} />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={socialImage} />
         
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+        <!-- En el <head> el router no vuelve a cargarlo en cada navegación -->
+        <script is:inline src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
         
         <title>{title}</title>
 
@@ -58,87 +105,78 @@ const socialImage = new URL('/og-image.png', Astro.site || Astro.url).toString()
     <body class="font-sans bg-black text-white antialiased overflow-x-hidden w-full max-w-[100vw]">
         <slot />
 
-        <script is:inline src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
-
         <script is:inline>
-            let lenis;
-            let animationId;
+            // Este script inline del <body> se re-ejecuta en cada navegación (ClientRouter).
+            // Todo el estado vive en window.__vp y los listeners globales se registran una sola vez.
+            (function () {
+                if (window.__vp) return;
+                const state = (window.__vp = { lenis: null, rafId: null });
 
-            function initLenis() {
-                // 1. Limpieza
-                if (lenis) {
-                    lenis.destroy();
-                    lenis = null;
-                }
-                if (animationId) {
-                    cancelAnimationFrame(animationId);
-                    animationId = null;
+                function destroyLenis() {
+                    if (state.rafId) { cancelAnimationFrame(state.rafId); state.rafId = null; }
+                    if (state.lenis) { state.lenis.destroy(); state.lenis = null; }
                 }
 
-                // 2. DETECTOR DE MOBILE: Si es pantalla chica, NO iniciamos Lenis
-                if (window.innerWidth < 1024) { 
-                    return; 
-                }
+                function initLenis() {
+                    destroyLenis();
 
-                // 3. Iniciar Lenis SOLO en Desktop
-                lenis = new Lenis({
-                    duration: 1.2,
-                    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-                    orientation: 'vertical',
-                    gestureOrientation: 'vertical',
-                    smoothWheel: true,
-                    wheelMultiplier: 1,
-                    smoothTouch: false, 
-                    touchMultiplier: 2,
-                });
+                    // Mobile: scroll nativo, sin Lenis
+                    if (window.innerWidth < 1024 || typeof Lenis === 'undefined') return;
 
-                function raf(time) {
-                    lenis.raf(time);
-                    animationId = requestAnimationFrame(raf);
-                }
-                animationId = requestAnimationFrame(raf);
-
-                // Conectar links internos para Desktop
-                document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-                    anchor.addEventListener('click', function (e) {
-                        const targetId = this.getAttribute('href');
-                        if (targetId === '#' || targetId === '') return;
-                        
-                        const targetElement = document.querySelector(targetId);
-                        if (targetElement) {
-                            e.preventDefault();
-                            lenis.scrollTo(targetId);
-                        }
+                    state.lenis = new Lenis({
+                        duration: 1.2,
+                        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                        orientation: 'vertical',
+                        gestureOrientation: 'vertical',
+                        smoothWheel: true,
+                        wheelMultiplier: 1,
+                        smoothTouch: false,
+                        touchMultiplier: 2,
                     });
-                });
-            }
 
-            // 4. MANEJO DE SCROLL AL CAMBIAR DE PÁGINA
-            document.addEventListener('astro:page-load', () => {
-                initLenis();
-
-                // Detectar si hay que ir a una sección específica
-                const hash = window.location.hash;
-                if (hash) {
-                    setTimeout(() => {
-                        const target = document.querySelector(hash);
-                        if (target) {
-                            if (lenis) {
-                                // Desktop: Salto instantáneo controlado por Lenis
-                                lenis.scrollTo(target, { immediate: true, offset: 0 });
-                            } else {
-                                // Mobile: Salto instantáneo nativo (CORREGIDO AQUÍ)
-                                // Usamos 'auto' en vez de 'smooth' para evitar el viaje visual feo
-                                target.scrollIntoView({ behavior: 'auto', block: 'start' });
-                            }
-                        }
-                    }, 100); // Pequeño delay para asegurar que el DOM cargó
-                } else {
-                    // Si no hay hash, asegurar que estamos arriba
-                    if (lenis) lenis.scrollTo(0, { immediate: true });
-                    else window.scrollTo({ top: 0, behavior: 'auto' });
+                    const raf = (time) => {
+                        state.lenis.raf(time);
+                        state.rafId = requestAnimationFrame(raf);
+                    };
+                    state.rafId = requestAnimationFrame(raf);
                 }
-            });
+
+                // Links internos (#...): un único listener delegado, vale para cualquier página.
+                document.addEventListener('click', (e) => {
+                    if (!state.lenis || e.defaultPrevented) return;
+                    const anchor = e.target instanceof Element ? e.target.closest('a[href^="#"]') : null;
+                    if (!anchor) return;
+                    const hash = anchor.getAttribute('href');
+                    if (!hash || hash === '#') return;
+                    let target = null;
+                    try { target = document.querySelector(hash); } catch (_) { /* selector inválido */ }
+                    if (target) {
+                        e.preventDefault();
+                        state.lenis.scrollTo(target);
+                        history.replaceState(null, '', hash);
+                    }
+                });
+
+                // Carga inicial y cada navegación: reiniciar Lenis y resolver el scroll
+                document.addEventListener('astro:page-load', () => {
+                    initLenis();
+
+                    const hash = window.location.hash;
+                    if (hash) {
+                        setTimeout(() => {
+                            let target = null;
+                            try { target = document.querySelector(hash); } catch (_) {}
+                            if (!target) return;
+                            if (state.lenis) state.lenis.scrollTo(target, { immediate: true, offset: 0 });
+                            else target.scrollIntoView({ behavior: 'auto', block: 'start' });
+                        }, 100);
+                    } else if (state.lenis) {
+                        state.lenis.scrollTo(0, { immediate: true });
+                    } else {
+                        window.scrollTo({ top: 0, behavior: 'auto' });
+                    }
+                });
+            })();
         </script>
         <CookieBanner />
     </body>
