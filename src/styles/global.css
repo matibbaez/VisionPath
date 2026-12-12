@@ -78,6 +78,14 @@
     filter: drop-shadow(0 2px 0px rgba(0,0,0,1)); 
   }
   
+  /* Degradé continuo naranja (CTA final): sin línea dura en el centro */
+  .text-fade-ember {
+    background: linear-gradient(180deg, #FF6B2B 0%, #E63E00 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
   /* Glassmorphism ajustado (Borde naranja sutil) */
   .glass {
     @apply bg-surface/40 backdrop-blur-md border border-white/5 hover:border-[--color-primary]/30 transition-colors duration-300;
