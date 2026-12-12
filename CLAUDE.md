@@ -16,7 +16,7 @@ npx astro check    # type-check (requiere @astrojs/check, no está instalado)
 
 ## Stack y deploy
 
-Sitio estático de marketing de VisionPath (estudio de producto digital). Astro 5 + Tailwind CSS 4 (vía `@tailwindcss/vite`, sin `tailwind.config`; el tema vive en `src/styles/global.css`). Se despliega en Vercel (`vercel.json` redirige `/` → `/es`). Dominio: `https://wearevisionpath.com` (`astro.config.mjs`). Nota: `package.json` todavía se llama `dominguez-propuesta` (resto de una plantilla anterior).
+Sitio estático de marketing de VisionPath (estudio de producto digital). Astro 5 + Tailwind CSS 4 (vía `@tailwindcss/vite`, sin `tailwind.config`; el tema vive en `src/styles/global.css`). Se despliega en Vercel (`vercel.json` redirige `/` → `/es`). Dominio: `https://wearevisionpath.com` (`astro.config.mjs`).
 
 ## Arquitectura
 
@@ -42,4 +42,4 @@ Como el sitio usa View Transitions, los `<script>` de componentes **no se reejec
 
 ## Marca
 
-La referencia visual y de voz está en `brand/BRAND.md` (paleta crema/tinta/naranja `#F24E1E`, Instrument Serif + Inter, voseo rioplatense, sin emojis). Ojo: ese documento define la marca para **Instagram** (`brand/templates/`, `brand/exports/` ignorado por git); la web en sí es oscura (`bg-black`, acento `--color-primary` naranja, Montserrat/Inter). Mantené el naranja y el tono de voz de `BRAND.md` al escribir copy, y no mezcles el estilo editorial crema en la web sin que lo pidan.
+La referencia visual y de voz está en `brand/BRAND.md` (paleta crema/tinta/naranja `#F24E1E`, Instrument Serif + Inter, voseo rioplatense, sin emojis). Ojo: ese documento define la marca para **Instagram** (`brand/templates/`, `brand/exports/` ignorado por git); la web en sí es oscura (`bg-black`, acento `--color-primary` naranja, Inter). Para reutilizar la marca en otros proyectos están `brand/brand-kit.md` (paleta, tipografías, textura y voz), `brand/isotipo.svg` y `brand/tokens.css`. Mantené el naranja y el tono de voz de `BRAND.md` al escribir copy, y no mezcles el estilo editorial crema en la web sin que lo pidan.

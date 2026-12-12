@@ -1,0 +1,42 @@
+/* VisionPath — design tokens reutilizables.
+   Fuente: src/styles/global.css (web) y brand/templates/base.css (Instagram). */
+
+:root {
+  /* ── WEB (oscura) ── */
+  --vp-background: #050505;   /* fondo casi negro */
+  --vp-surface:    #121212;   /* tarjetas */
+  --vp-card:       #0A0A0A;   /* paneles (bg-[#0A0A0A] en la web) */
+  --vp-primary:    #FF5500;   /* Vision Orange: acento principal */
+  --vp-secondary:  #FF8800;   /* ámbar, detalles */
+  --vp-accent:     #E5E5E5;   /* texto de lectura */
+  --vp-muted:      #737373;   /* texto secundario */
+
+  /* Título "metal fundido" (.text-glow-pop) */
+  --vp-glow-gradient: linear-gradient(180deg, #FFFFFF 10%, #FFDAB9 45%, #FF5500 55%, #BF2800 90%);
+  --vp-hero-glow: radial-gradient(ellipse at center, rgba(255, 85, 0, 0.20) 0%, rgba(0, 0, 0, 0) 70%);
+
+  --vp-font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* ── INSTAGRAM / editorial (crema) ── */
+  --vp-crema:        #F5F3EE;  /* fondo plano */
+  --vp-tinta:        #1A1A1A;  /* títulos y texto */
+  --vp-naranja:      #F24E1E;  /* único acento: la itálica del título */
+  --vp-tinta-suave:  #5C5A55;  /* texto secundario */
+  --vp-font-serif:   "Instrument Serif", "Playfair Display", serif;
+
+  /* ── ISOTIPO (solo el logo) ── */
+  --vp-logo-from: #FF3B30;
+  --vp-logo-to:   #FF8F4F;
+}
+
+/* Tailwind v4: pegar dentro de @theme para obtener bg-primary, text-muted, etc.
+@theme {
+  --color-background: #050505;
+  --color-surface: #121212;
+  --color-primary: #FF5500;
+  --color-secondary: #FF8800;
+  --color-accent: #E5E5E5;
+  --color-muted: #737373;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+*/
