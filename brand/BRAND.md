@@ -41,11 +41,13 @@ Grano de papel sutil con SVG `feTurbulence` (baseFrequency 0.8, 2 octavas) a **3
 
 ## Logo
 
-Solo el ícono, redibujado en SVG (viewBox `0 0 1092 1092`):
+Solo el ícono, en **wireframe** (contorno fino sin relleno), SVG con viewBox `0 0 1092 1092`. Fuente única: `brand/isotipo.svg`.
 
-- Plano trasero: `200,58 880,58 880,725 693,725 693,325`, gradiente horizontal `#FF3B30 → #FF8F4F`.
-- Plano frontal: `200,58 693,325 693,1020 200,755`, gradiente vertical `#FF8F4F → #FF3B30`.
+- Cuadrado trasero: `M200,755 V58 H880 V725 H200` y hoja delantera: `M200,58 L693,325 V1020 L200,755`, ambos con `fill="none"`, trazo de 14 u, `stroke-linejoin="round"` y `stroke-linecap="round"`.
+- Trazo en degradé `#FF3B30 → #FF8F4F` (blanco o `#050505` en las variantes lisas).
+- Las plantillas ya publicadas (`excel-*`, `sistemas-01`, `reclamaya-*`) conservan el isotipo relleno anterior. **Las placas nuevas usan el wireframe.**
 - Sin fondo blanco ni filete. Nunca acompañado del texto "VISIONPATH" en las placas.
+- La versión rellena (web: `public/logoVP.png`) está en `brand/assets/isotipo-relleno.svg`.
 
 ## Voz
 

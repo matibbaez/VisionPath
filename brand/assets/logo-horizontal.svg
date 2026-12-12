@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 260" role="img" aria-label="VisionPath">
+<defs><linearGradient id="vl" gradientUnits="userSpaceOnUse" x1="200" y1="58" x2="880" y2="1020"><stop offset="0" stop-color="#FF3B30"/><stop offset="1" stop-color="#FF8F4F"/></linearGradient></defs>
+<g transform="translate(20 20) scale(0.2198)"><g fill="none" stroke="url(#vl)" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"><path d="M200,755 V58 H880 V725 H200"/><path d="M200,58 L693,325 V1020 L200,755"/></g></g>
+<text x="290" y="140" font-family="Inter, Helvetica, Arial, sans-serif" font-size="108" font-weight="700" letter-spacing="-3" fill="#050505">Vision<tspan fill="#FF5500">Path</tspan></text>
+<text x="294" y="196" font-family="Inter, Helvetica, Arial, sans-serif" font-size="27" font-weight="600" letter-spacing="6.5" fill="#5C5A55">SISTEMAS A MEDIDA • DESARROLLO WEB</text>
+</svg>

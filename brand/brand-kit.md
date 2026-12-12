@@ -2,7 +2,7 @@
 
 Resumen exacto de lo que usa VisionPath hoy, para copiarlo a otros proyectos. Todo sale de este repo:
 `src/styles/global.css` (web), `brand/templates/base.css` (Instagram) y `brand/BRAND.md` (guía editorial completa).
-Archivos listos para copiar: [`isotipo.svg`](isotipo.svg) y [`tokens.css`](tokens.css).
+Archivos listos para copiar: [`isotipo.svg`](isotipo.svg), [`tokens.css`](tokens.css) y las variantes en [`assets/`](assets/) (foto de perfil, tarjetas, lockup horizontal).
 
 La marca tiene **dos registros**. No los mezcles.
 
@@ -45,7 +45,7 @@ Sombra de acento: `box-shadow: 0 0 20px rgba(255, 85, 0, 0.3)`.
 El naranja aparece en **un solo lugar por placa** (la itálica), además del logo. Sin degradés en fondos ni texto.
 
 ### Isotipo
-Degradé solo para el logo: `#FF3B30` → `#FF8F4F`.
+Degradé solo para el logo (como trazo): `#FF3B30` → `#FF8F4F`.
 
 ## Tipografía
 
@@ -63,27 +63,38 @@ Degradé solo para el logo: `#FF3B30` → `#FF8F4F`.
 
 ## Isotipo (SVG)
 
-Solo el ícono, `viewBox="0 0 1092 1092"`, sin fondo ni filete. Archivo: [`isotipo.svg`](isotipo.svg).
+Solo el ícono en **wireframe** (contorno fino, `fill="none"`, sin relleno), `viewBox="0 0 1092 1092"`, fondo transparente. Archivo: [`isotipo.svg`](isotipo.svg).
 
 ```svg
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1092 1092" role="img" aria-label="VisionPath">
-  <defs>
-    <linearGradient id="vp-a" x1="0" x2="1">
-      <stop offset="0" stop-color="#FF3B30"/><stop offset="1" stop-color="#FF8F4F"/>
-    </linearGradient>
-    <linearGradient id="vp-b" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#FF8F4F"/><stop offset="1" stop-color="#FF3B30"/>
-    </linearGradient>
-  </defs>
-  <polygon points="200,58 880,58 880,725 693,725 693,325" fill="url(#vp-a)"/>
-  <polygon points="200,58 693,325 693,1020 200,755" fill="url(#vp-b)"/>
+  <defs><linearGradient id="vp-g" gradientUnits="userSpaceOnUse" x1="200" y1="58" x2="880" y2="1020"><stop offset="0" stop-color="#FF3B30"/><stop offset="1" stop-color="#FF8F4F"/></linearGradient></defs>
+  <g fill="none" stroke="url(#vp-g)" stroke-width="14" stroke-linejoin="miter" stroke-miterlimit="10"><path d="M200,755 V58 H880 V725 H200" stroke-linecap="square"/><path d="M200,58 L693,325 V1020 L200,755" stroke-linecap="butt"/></g>
 </svg>
 ```
 
-- Plano trasero: gradiente horizontal `#FF3B30 → #FF8F4F`. Plano frontal: gradiente vertical `#FF8F4F → #FF3B30`.
+- Geometría: cuadrado trasero (`200,58 → 880,725`) y hoja delantera (paralelogramo `200,58 · 693,325 · 693,1020 · 200,755`). La hoja es transparente y deja ver la arista inferior del cuadrado. Trazo uniforme de 14 u, uniones y puntas redondeadas (`stroke-linejoin="round"`, `stroke-linecap="round"`, sin picos), un solo degradé de trazo `#FF3B30 → #FF8F4F`.
 - En instagram va solo el ícono (56 px), nunca con el texto "VISIONPATH".
 - En la web el logo es `public/logoVP.png` junto al texto `Vision` + `Path.` (con "Path" en `#FF5500`).
 - Si ponés dos isotipos en una misma página, cambiá los `id` de los gradientes para que no choquen.
+
+### Activos derivados (`brand/assets/`)
+
+Todos salen de `isotipo.svg` (misma geometría wireframe).
+
+| Archivo | Qué es |
+|---|---|
+| [`assets/isotipo-circular.svg`](assets/isotipo-circular.svg) / [`.png`](assets/isotipo-circular.png) | Foto de perfil de Instagram, 1080x1080. Círculo `#FF3B30 → #FF6A00` con el isotipo wireframe en blanco centrado. El PNG tiene el círculo a sangre y esquinas transparentes. |
+| [`assets/isotipo-relleno.svg`](assets/isotipo-relleno.svg) | Versión rellena con degradé (plano trasero horizontal, hoja delantera vertical). Es la fuente de `public/logoVP.png` (1024x1024, transparente), que también sirve de favicon. |
+| [`assets/isotipo-naranja.svg`](assets/isotipo-naranja.svg) | Isotipo con el trazo en degradé de marca, fondo transparente. |
+| [`assets/isotipo-claro.svg`](assets/isotipo-claro.svg) | Isotipo con trazo blanco, fondo transparente. Para fondos oscuros. |
+| [`assets/isotipo-oscuro.svg`](assets/isotipo-oscuro.svg) | Isotipo con trazo `#050505`, fondo transparente. Para fondos claros. |
+| [`assets/isotipo-tarjeta-clara.svg`](assets/isotipo-tarjeta-clara.svg) | Tarjeta cuadrada redondeada crema `#F5F3EE` con el isotipo naranja. |
+| [`assets/isotipo-tarjeta-oscura.svg`](assets/isotipo-tarjeta-oscura.svg) | Tarjeta cuadrada redondeada `#050505` con el isotipo naranja. |
+| [`assets/logo-horizontal.svg`](assets/logo-horizontal.svg) | Lockup para fondos claros: isotipo + `Vision` (tinta) `Path` (`#FF5500`) + `SISTEMAS A MEDIDA • DESARROLLO WEB`. |
+| [`assets/logo-horizontal-claro.svg`](assets/logo-horizontal-claro.svg) | Mismo lockup para fondos oscuros (texto blanco). |
+
+- Los círculos y tarjetas escalan el isotipo (0.58–0.6) y mantienen el grosor proporcional. En el lockup el trazo sube a 22 u para que se lea a tamaño chico.
+- El texto de los lockups es `<text>` con `font-family="Inter"` (700 y 600), no está convertido a curvas: hace falta Inter instalada o cargada para que se vea igual. Para imprenta o envío a terceros, exportá a curvas desde Figma/Illustrator.
 
 ## Textura
 Grano de papel con SVG `feTurbulence` (`type="fractalNoise"`, `baseFrequency 0.8`, `numOctaves 2`, `seed 7` en las plantillas), a **3–4 % de opacidad**, `mix-blend-mode: multiply` en Instagram.
