@@ -8,7 +8,7 @@ const title1 = lang === 'en' ? "Systems that" : "Sistemas que";
 const title2 = lang === 'en' ? "are already running." : "ya están funcionando.";
 const btnText = lang === 'en' ? "See how we solved it" : "Ver cómo lo resolvimos";
 
-// 1. TUS 6 PROYECTOS PRINCIPALES DE VANGUARDIA (Ya separados y limpios)
+// 1. SISTEMAS COMERCIALES (los 5 casos con página propia)
 const vanguardProjects = [
   {
     id: "trust-alliance",
@@ -17,7 +17,7 @@ const vanguardProjects = [
     description: lang === 'es' 
         ? "Plataforma LegalTech con automatización e IA que da trazabilidad a cada etapa del trámite." 
         : "LegalTech platform with automation and AI that tracks every stage of a case.",
-    image: "/trust-final.webp",
+    image: "/trust-alliance-mockup.webp",
     link: `/${lang}/case/trust-alliance`,
     color: "from-blue-600/20",
     tags: ["Data Analytics", "Marketing", "SaaS"]
@@ -29,7 +29,7 @@ const vanguardProjects = [
     description: lang === 'es' 
         ? "Plataforma de reclamos donde brokers, productores y tramitadores trabajan en un solo sistema que asigna cada caso." 
         : "Claims platform where brokers, producers and handlers work in one system that assigns each case.",
-    image: "/reclamaya_so.webp",
+    image: "/reclamaya-mockup.webp",
     link: `/${lang}/case/reclama-ya`,
     color: "from-orange-600/20",
     tags: ["Automation", "Roles System", "LegalTech"]
@@ -65,22 +65,10 @@ const vanguardProjects = [
     description: lang === 'es' 
         ? "Sistema para estudios que llevan accidentes de trabajo (ART): carga de datos, seguimiento de expedientes y comunicación con el cliente." 
         : "System for firms handling workers' comp (ART) cases: data capture, case tracking and client communication.",
-    image: "/reclamarte_so.webp",
+    image: "/reclamarte-mockup.webp",
     link: `/${lang}/case/reclamarte`,
     color: "from-red-500/20",
     tags: ["LegalTech", "ART", "Claims"]
-  },
-  {
-    id: "devblog",
-    title: "DevBlog",
-    category: "Tech Hub & Content",
-    description: lang === 'es' 
-        ? "Blog técnico hecho con Astro: carga muy rápida, modo oscuro y contenido fácil de ampliar." 
-        : "Technical blog built with Astro: very fast, dark mode, easy to extend.",
-    image: "/devblog.webp",
-    link: `/${lang}/case/devblog`,
-    color: "from-fuchsia-600/20",
-    tags: ["Web Dev", "Performance", "SEO"]
   }
 ];
 

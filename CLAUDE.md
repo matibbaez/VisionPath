@@ -9,7 +9,7 @@ No hay linter, formatter ni tests configurados. Lo único que valida el código 
 ```powershell
 npm install
 npm run dev        # http://localhost:4321
-npm run build      # genera dist/ (21 páginas + sitemap-index.xml)
+npm run build      # genera dist/ (19 páginas + sitemap-index.xml)
 npm run preview    # sirve dist/
 npx astro check    # type-check (requiere @astrojs/check, no está instalado)
 ```

@@ -12,8 +12,8 @@ export const projectsData = [
         en: "Trust Alliance is a LegalTech platform that brings artificial intelligence and automated workflows into legal service delivery. The system keeps a record of every stage of the process and cuts down the paperwork of traditional procedures."
     },
         tags: ["Data Analytics", "Marketing", "SaaS"],
-    image: "/trust-final.webp",
-    bannerImage: "/trust-final.webp",
+    image: "/trust-alliance-mockup.webp",
+    bannerImage: "/trust-alliance-mockup.webp",
     color: "from-blue-600/20 to-indigo-900/20" 
   },
   {
@@ -29,8 +29,8 @@ export const projectsData = [
         en: "ReclamaYa is a platform for scaling legal operations. It handles referrals and roles: brokers manage their producers, who upload and track their cases. In parallel, an admin panel assigns tasks to handlers. This removes administrative bottlenecks and shortens resolution times."
     },
         tags: ["Automation", "Roles System", "LegalTech"],
-    image: "/reclamaya_so.webp", 
-    bannerImage: "/reclamaya-ban.webp",
+    image: "/reclamaya-mockup.webp", 
+    bannerImage: "/reclamaya-banner.webp",
     color: "from-orange-600/20 to-amber-500/20" 
   },
   {
@@ -80,26 +80,9 @@ export const projectsData = [
         en: "Reclamarte is a LegalTech solution for firms handling workplace accident (ART) cases. It digitizes data capture, simplifies case tracking and organizes communication between client and firm, to cut management time and expand operating capacity."
     },
         tags: ["LegalTech", "ART", "Claims"],
-    image: "/reclamarte_so.webp", 
-    bannerImage: "/reclamarte-ban.webp",
+    image: "/reclamarte-mockup.webp", 
+    bannerImage: "/reclamarte-banner.webp",
     color: "from-red-500/20 to-orange-600/20" 
-  },
-  {
-    id: "devblog",
-    title: { es: "DevBlog", en: "DevBlog" },
-    category: { es: "Tech Hub & Content", en: "Tech Hub & Content" },
-    description: { 
-        es: "Blog técnico hecho con Astro: carga muy rápida, modo oscuro y contenido fácil de ampliar.", 
-        en: "Technical blog built with Astro: very fast, dark mode, easy to extend." 
-    },
-    fullContent: {
-        es: "DevBlog es una plataforma de contenido técnico para el ecosistema de desarrolladores, construida con Astro. Prioriza la velocidad de carga, ofrece una lectura cómoda en modo oscuro y permite sumar contenido de forma ordenada.",
-        en: "DevBlog is a technical content platform for the developer community, built with Astro. It prioritizes load speed, offers comfortable dark-mode reading and makes it easy to add content in an orderly way."
-    },
-        tags: ["Web Dev", "Performance", "SEO"],
-    image: "/devblog.webp", 
-    bannerImage: "/devblog-ban.webp",
-    color: "from-fuchsia-600/20 to-purple-600/20" 
   }
 ];
 
@@ -183,22 +166,26 @@ export const clientLogos = [
     name: "Trust Alliance", 
     type: "code", 
     content: `
-      <div class="flex items-center gap-3 text-white select-none">
-        <div class="w-8 h-8 md:w-10 md:h-10 shrink-0">
-            <img 
-                src="/favi.png" 
-                alt="Trust Alliance Shield" 
-                class="w-full h-full object-contain"
-            />
-        </div>
-        <div class="flex flex-col justify-center text-left">
-            <span class="text-sm md:text-base font-bold leading-none tracking-widest uppercase block">
-              TRUST ALLIANCE
-            </span>
-            <span class="text-[5px] md:text-[6px] tracking-[0.2em] uppercase font-bold mt-1 text-gray-400 block">
-              LEGALTECH PLATFORM
-            </span>
-        </div>
+      <img src="/clients/trustalliance-horizontal.svg" alt="Trust Alliance" class="h-14 md:h-[4.5rem] w-auto select-none" />
+    `
+  },
+  { 
+    name: "ReclamaYa", 
+    type: "code", 
+    content: `
+      <div class="flex items-center gap-3 select-none">
+        <img src="/clients/reclamaya-isotipo.svg" alt="" class="h-9 md:h-11 w-auto" />
+        <img src="/clients/reclamaya-palabra.svg" alt="ReclamaYa" class="h-8 md:h-10 w-auto" />
+      </div>
+    `
+  },
+  { 
+    name: "Reclamarte", 
+    type: "code", 
+    content: `
+      <div class="flex items-center gap-3 select-none">
+        <img src="/clients/reclamarte-isotipo.svg" alt="" class="h-9 md:h-11 w-auto" />
+        <img src="/clients/reclamarte-palabra.svg" alt="Reclamarte" class="h-8 md:h-10 w-auto" />
       </div>
     `
   },
