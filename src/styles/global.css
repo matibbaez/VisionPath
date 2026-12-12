@@ -78,12 +78,13 @@
     filter: drop-shadow(0 2px 0px rgba(0,0,0,1)); 
   }
   
-  /* Degradé continuo naranja (CTA final): sin línea dura en el centro */
-  .text-fade-ember {
-    background: linear-gradient(180deg, #FF6B2B 0%, #E63E00 100%);
+  /* Blanco arriba -> naranja abajo (Hero y CTA final), con la zona blanca alta para no partir la palabra al medio */
+  .text-glow-top {
+    background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 18%, #FF6B2B 46%, #FF4500 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+    filter: drop-shadow(0 2px 0px rgba(0,0,0,1));
   }
 
   /* Glassmorphism ajustado (Borde naranja sutil) */
