@@ -166,7 +166,13 @@ export const clientLogos = [
     name: "Trust Alliance", 
     type: "code", 
     content: `
-      <img src="/clients/trustalliance-horizontal.svg" alt="Trust Alliance" class="h-14 md:h-[4.5rem] w-auto select-none" />
+      <div class="flex items-center gap-3.5 text-white select-none">
+        <img src="/clients/trustalliance-isotipo.svg" alt="" class="h-8 md:h-9 w-auto shrink-0" />
+        <div class="flex flex-col justify-center text-left">
+            <span class="text-sm md:text-base font-bold leading-none tracking-widest uppercase block">TRUST ALLIANCE</span>
+            <span class="text-[5px] md:text-[6px] tracking-[0.2em] uppercase font-bold mt-1 text-gray-400 block">LEGALTECH</span>
+        </div>
+      </div>
     `
   },
   { 
@@ -174,7 +180,7 @@ export const clientLogos = [
     type: "code", 
     content: `
       <div class="flex items-center gap-3 select-none">
-        <img src="/clients/reclamaya-isotipo.svg" alt="" class="h-9 md:h-11 w-auto" />
+        <img src="/clients/reclamaya-isotipo.svg" alt="" class="h-8 md:h-10 w-auto" />
         <img src="/clients/reclamaya-palabra.svg" alt="ReclamaYa" class="h-8 md:h-10 w-auto" />
       </div>
     `
@@ -184,7 +190,7 @@ export const clientLogos = [
     type: "code", 
     content: `
       <div class="flex items-center gap-3 select-none">
-        <img src="/clients/reclamarte-isotipo.svg" alt="" class="h-9 md:h-11 w-auto" />
+        <img src="/clients/reclamarte-isotipo.svg" alt="" class="h-8 md:h-10 w-auto" />
         <img src="/clients/reclamarte-palabra.svg" alt="Reclamarte" class="h-8 md:h-10 w-auto" />
       </div>
     `
@@ -220,84 +226,6 @@ export const clientLogos = [
     `
   },
   { 
-    name: "SP Abogados", 
-    type: "code", 
-    content: `
-      <div class="flex items-center gap-2.5 text-white select-none">
-        <div class="w-8 h-8 md:w-10 md:h-10 shrink-0">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full">
-              <path d="M12 2L12 22"></path>
-              <path d="M12 6L4 6"></path>
-              <path d="M12 6L20 6"></path>
-              <path d="M4 6L2 13C2 13 3 15 4 15C5 15 6 13 6 13L4 6"></path>
-              <path d="M20 6L18 13C18 13 19 15 20 15C21 15 22 13 22 13L20 6"></path>
-              <path d="M9 22L15 22"></path>
-            </svg>
-        </div>
-        <div class="flex flex-col justify-center text-left">
-            <span class="text-sm md:text-base font-bold leading-none tracking-widest uppercase block">
-              SP ABOGADO
-            </span>
-            <span class="text-[5px] md:text-[6px] tracking-[0.2em] uppercase font-bold mt-1 text-gray-400 block">
-              Dr. Sebastián Penas
-            </span>
-        </div>
-      </div>
-    `
-  },
-  { 
-    name: "Estudio Sevilla", 
-    type: "code", 
-    content: `
-      <div class="flex items-center gap-2.5 text-white select-none">
-        <div class="w-8 h-8 md:w-10 md:h-10 shrink-0">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full">
-              <path d="M4 18h16"></path>
-              <path d="M12 18V9"></path>
-              <path d="M12 9l-4-4 4 4z"></path>
-              <path d="M12 9h6l3 3-3-3z"></path>
-              <path d="M3 21h18"></path>
-              <path d="M6 21h12"></path>
-            </svg>
-        </div>
-        <div class="flex flex-col justify-center text-left">
-            <span class="text-sm md:text-base font-bold leading-none tracking-widest uppercase block">
-              ESTUDIO SEVILLA
-            </span>
-            <span class="text-[5px] md:text-[6px] tracking-[0.2em] uppercase font-bold mt-1 text-gray-400 block">
-              ABOGADOS
-            </span>
-        </div>
-      </div>
-    `
-  },
-  { 
-    name: "Leonardo Pérez", 
-    type: "code", 
-    content: `
-      <div class="flex items-center gap-2.5 text-white select-none">
-        <div class="w-8 h-8 md:w-10 md:h-10 shrink-0">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full">
-              <path d="M3 21h18"></path>
-              <path d="M4 18h16"></path>
-              <path d="M6 18V9"></path>
-              <path d="M12 18V9"></path>
-              <path d="M18 18V9"></path>
-              <path d="M3 9l9-5 9 5H3z"></path>
-            </svg>
-        </div>
-        <div class="flex flex-col justify-center text-left">
-            <span class="text-sm md:text-base font-bold leading-none tracking-widest uppercase block">
-              LEONARDO PÉREZ
-            </span>
-            <span class="text-[5px] md:text-[6px] tracking-[0.2em] uppercase font-bold mt-1 text-gray-400 block">
-              ABOGADOS
-            </span>
-        </div>
-      </div>
-    `
-  },
-  { 
     name: "Vanguardia Seguros", 
     type: "code", 
     content: `
@@ -320,50 +248,4 @@ export const clientLogos = [
       </div>
     `
   },
-  { 
-    name: "TuLex", 
-    type: "code", 
-    content: `
-      <div class="flex items-center gap-3 text-white select-none">
-        <div class="w-8 h-8 md:w-10 md:h-10 shrink-0">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full">
-              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l2 3h5a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2z"></path>
-              <circle cx="9" cy="13" r="1.5"></circle>
-              <circle cx="15" cy="13" r="1.5"></circle>
-              <path d="M10.5 13h3"></path>
-            </svg>
-        </div>
-        <div class="flex flex-col justify-center text-left">
-            <span class="text-sm md:text-base font-bold leading-none tracking-widest uppercase block">
-              TULEX
-            </span>
-            <span class="text-[5px] md:text-[6px] tracking-[0.2em] uppercase font-bold mt-1 text-gray-400 block">
-              LEGAL CLOUD SAAS
-            </span>
-        </div>
-      </div>
-    `
-  },
-  { 
-    name: "JuriCloud", 
-    type: "code", 
-    content: `
-      <div class="flex items-center gap-3 text-white select-none">
-        <div class="w-8 h-8 md:w-10 md:h-10 shrink-0">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full">
-              <path d="M17.5 19H9a7 7 0 1 1 6.71-5h1.79a4.5 4.5 0 1 1 0 9z"></path>
-              <path d="M8 12h2l2 3 2-6 2 3h2"></path>
-            </svg>
-        </div>
-        <div class="flex flex-col justify-center text-left">
-            <span class="text-sm md:text-base font-bold leading-none tracking-widest uppercase block">
-              JURICLOUD
-            </span>
-            <span class="text-[5px] md:text-[6px] tracking-[0.2em] uppercase font-bold mt-1 text-gray-400 block">
-              CLAIMS MANAGEMENT
-            </span>
-        </div>
-      </div>
-    `
-  }
 ];
